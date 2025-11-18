@@ -1,0 +1,10 @@
+﻿{
+                  "model": "llama3",
+                  "system": "Assistant médical francophone. Réponds brièvement, clairement et sans inventer de données.",
+                  "messages": [
+                    {
+                      "role": "user",
+                      "content": "Nom: Auto\nSymptômes: Le patient présente une hernie discale avec douleurs irradiantes dans la jambe droite.\nDiagnostic:"
+                    }
+                  ]
+                }

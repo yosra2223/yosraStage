@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "med",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: med\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "\u26A0\uFE0F R\u00E9ponse vide ou non structur\u00E9e.",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-05T20:16:09.558008Z"
+}

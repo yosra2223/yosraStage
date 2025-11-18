@@ -1,0 +1,13 @@
+﻿{
+  "model": "llama3",
+  "stream": true,
+  "temperature": 0.4,
+  "num_predict": 100,
+  "system": "Assistant m\u00E9dical francophone. R\u00E9ponds bri\u00E8vement, clairement et sans inventer de donn\u00E9es.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Nom: CasTest01\\nSympt\u00F4mes: Le patient pr\u00E9sente une hernie discale avec douleurs irradiantes dans la jambe droite, perte de sensibilit\u00E9 et difficult\u00E9 \u00E0 marcher.\\nDiagnostic:"
+    }
+  ]
+}

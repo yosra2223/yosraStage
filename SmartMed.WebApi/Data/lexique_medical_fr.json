@@ -1,0 +1,92 @@
+[
+  {
+    "Mot": "grippe",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "fi\u00E8vre",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "toux",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "pneumonie",
+    "Specialite": "Pneumologie",
+    "Poids": 5
+  },
+  {
+    "Mot": "bronchiolite",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "immunod\u00E9prim\u00E9es",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "sympt\u00F4mes",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "gastro-ent\u00E9rites",
+    "Specialite": "Gastro-ent\u00E9rologie",
+    "Poids": 5
+  },
+  {
+    "Mot": "gastro-ent\u00E9rite",
+    "Specialite": "Gastro-ent\u00E9rologie",
+    "Poids": 5
+  },
+  {
+    "Mot": "diarrh\u00E9e",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "immunitaire",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "r\u00E9duite",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "immunitaires",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "infection",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "traitement",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "sinusite",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "otite",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  },
+  {
+    "Mot": "bronchite",
+    "Specialite": "G\u00E9n\u00E9ral",
+    "Poids": 5
+  }
+]

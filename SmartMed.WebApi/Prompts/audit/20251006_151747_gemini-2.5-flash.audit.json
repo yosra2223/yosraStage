@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "fi\u00E9vre",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: fi\u00E9vre\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "Surcharge de traitement ou activit\\u00e9 intense. N\\u00e9cessite une v\\u00e9rification des ressources et potentiellement un temps de repos.",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:17:47.1500645Z"
+}

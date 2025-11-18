@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "fatigue, fi\u00E8vre",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: fatigue, fi\u00E8vre\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "Non applicable, un mod\\u00E8le de langage tel que gemini-2.5-flash ne peut pas ressentir de sympt\\u00F4mes physiques comme la fatigue ou la fi\\u00E8vre, ces manifestations \\u00E9tant r\\u00E9serv\\u00E9es aux \\u00EAtres vivants. Il n\u0027est donc pas possible d\u0027\\u00E9tablir un diagnostic m\\u00E9dical.",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-05T20:24:39.3700535Z"
+}

@@ -1,0 +1,16 @@
+﻿{
+  "model": "llama3",
+  "stream": true,
+  "temperature": 0.4,
+  "num_predict": 100,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Tu es un assistant m\u00E9dical francophone. Donne un diagnostic structur\u00E9, clair et concis. Utilise des termes m\u00E9dicaux pr\u00E9cis. Ne r\u00E9ponds jamais par une phrase vide."
+    },
+    {
+      "role": "user",
+      "content": "Voici les donn\u00E9es du patient :\\nNom : Test\\nSympt\u00F4mes : fatigue, fi\u00E8vre\\nQuel est ton diagnostic ?"
+    }
+  ]
+}

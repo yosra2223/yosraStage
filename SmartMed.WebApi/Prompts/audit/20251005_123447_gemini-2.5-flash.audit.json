@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "malade",
+  "Prompt": {
+    "engine": "Fallback",
+    "model": "gemma:2b",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: malade\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "R\u00E9ponse IA structur\u00E9e pour : {\u0022engine\u0022:\u0022Fallback\u0022,\u0022model\u0022:\u0022gemma:2b\u0022,\u0022system\u0022:null,\u0022messages\u0022:[{\u0022role\u0022:\u0022system\u0022,\u0022content\u0022:null},{\u0022role\u0022:\u0022user\u0022,\u0022content\u0022:\u0022Nom: gemini-2.5-flash\\nSympt\\u00F4mes: malade\\nDiagnostic:\u0022}]}",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-05T12:34:47.394022Z"
+}
