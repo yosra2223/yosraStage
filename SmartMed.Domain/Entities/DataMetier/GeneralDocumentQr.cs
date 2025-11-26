@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralDocumentQr
 {
-    public int Id { get; set; }
-
     public int IdDocument { get; set; }
 
     public int IdTypeDocument { get; set; }
@@ -22,6 +20,8 @@ public partial class GeneralDocumentQr
     public DateTime? DateExpiration { get; set; }
 
     public bool IsActive { get; set; }
+
+    public int Id { get; set; }
 
     public virtual GeneralCabinetDocument IdDocumentNavigation { get; set; }
 

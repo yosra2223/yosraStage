@@ -61,7 +61,7 @@ namespace SmartMed.Application.Metier.Consultations.Mappers
         {
             ConsultationId = c.Id,
             Message = message,
-            Timestamp = DateTime.UtcNow
+            Timestamp = DateTime.Now
         };
     }
 }

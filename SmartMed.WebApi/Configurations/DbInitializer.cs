@@ -21,7 +21,7 @@ namespace SmartMed.WebApi.Configurations
                     Id_Role = 2,
                     Enabled = true,
                     Birth_Date = DateTime.Parse("1990-05-15"),
-                    Creation_Date = DateTime.UtcNow
+                    Creation_Date = DateTime.Now
                 };
 
                 await userManager.CreateAsync(newUser, "Test@123");

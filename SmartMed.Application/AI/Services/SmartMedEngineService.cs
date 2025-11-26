@@ -128,7 +128,7 @@ namespace SmartMed.Application.AI.Services
                     Prompt = prompt,
                     Response = "Erreur moteur IA.",
                     Engine = "Erreur",
-                    CompletedAt = DateTime.UtcNow,
+                    CompletedAt = DateTime.Now,
                     ElapsedMs = stopwatch.ElapsedMilliseconds,
                     TokensUsed = 0,
                     VersionTag = VersionTag
@@ -147,7 +147,7 @@ namespace SmartMed.Application.AI.Services
                 Prompt = record.Prompt,
                 Response = record.Response,
                 Score = 85,
-                CreatedAt = record.CompletedAt ?? DateTime.UtcNow,
+                CreatedAt = record.CompletedAt ?? DateTime.Now,
                 Source = record.Engine,
                 DurationMs = record.ElapsedMs,
                 TokensUsed = record.TokensUsed
@@ -163,7 +163,7 @@ namespace SmartMed.Application.AI.Services
             }
 
             record.ElapsedMs = stopwatch.ElapsedMilliseconds;
-            record.CompletedAt ??= DateTime.UtcNow;
+            record.CompletedAt ??= DateTime.Now;
             record.Engine = Name;
             record.VersionTag = VersionTag;
             record.Prompt = prompt;
@@ -183,7 +183,7 @@ namespace SmartMed.Application.AI.Services
             cas.Prompt = record.Prompt;
             cas.ReponseIA = record.Response;
             cas.Engine = record.Engine;
-            cas.Timestamp = record.CompletedAt ?? DateTime.UtcNow;
+            cas.Timestamp = record.CompletedAt ?? DateTime.Now;
             cas.Valide = !string.IsNullOrWhiteSpace(record.Response) && !record.Response.StartsWith("⚠️");
 
             _logger.LogInformation("✅ Réponse IA reçue : {Engine} ({Duration}ms)", record.Engine, record.ElapsedMs);

@@ -47,7 +47,7 @@ namespace SmartMed.Application.Tests.Authentication.Login
                 .Returns(new JwtTokenResult
                 {
                     Token = "fake-jwt-token",
-                    Expiration = System.DateTime.UtcNow.AddHours(2)
+                    Expiration = System.DateTime.Now.AddHours(2)
                 });
 
             var mapperMock = new Mock<IMapper>();

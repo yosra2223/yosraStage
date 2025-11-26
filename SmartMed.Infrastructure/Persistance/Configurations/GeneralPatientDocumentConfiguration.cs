@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralPatientDocument> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07F656D885");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07040E3E4B");
 
             entity.ToTable("General_Patient_Document");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Description).HasMaxLength(1000);
             entity.Property(e => e.IdConsultation).HasColumnName("Id_Consultation");
             entity.Property(e => e.IdMedecin).HasColumnName("Id_Medecin");
@@ -30,7 +29,7 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
 
             entity.HasOne(d => d.IdConsultationNavigation).WithMany(p => p.GeneralPatientDocuments)
                 .HasForeignKey(d => d.IdConsultation)
-                .HasConstraintName("FK__General_P__Id_Co__361203C5");
+                .HasConstraintName("FK_General_Patient_Document_Consultation");
 
             entity.HasOne(d => d.IdPatientNavigation).WithMany(p => p.GeneralPatientDocuments)
                 .HasForeignKey(d => d.IdPatient)

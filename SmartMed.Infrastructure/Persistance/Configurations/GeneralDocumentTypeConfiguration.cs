@@ -11,13 +11,12 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralDocumentType> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07CA725B9D");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07CA57FF32");
 
             entity.ToTable("General_Document_Type");
 
             entity.HasIndex(e => e.Code, "UQ__General___A25C5AA7B14B9F7D").IsUnique();
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code)
                 .IsRequired()
                 .HasMaxLength(50);

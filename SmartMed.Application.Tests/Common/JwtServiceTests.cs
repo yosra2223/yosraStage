@@ -29,7 +29,7 @@ namespace SmartMed.Application.Tests.Common
             // Assert
             result.Should().NotBeNull();
             result.Token.Should().NotBeNullOrEmpty();
-            result.Expiration.Should().BeAfter(DateTime.UtcNow);
+            result.Expiration.Should().BeAfter(DateTime.Now);
         }
     }
 }

@@ -30,7 +30,7 @@ namespace SmartMed.Application.Configuration.Models.Intelligence
                 ResponseText = response,
                 Score = score,
                 Passed = passed,
-                ExecutedAt = DateTime.UtcNow,
+                ExecutedAt = DateTime.Now,
                 VersionTag = versionTag,
                 Engine = engine
             };

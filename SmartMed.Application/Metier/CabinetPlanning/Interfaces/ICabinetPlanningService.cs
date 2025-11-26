@@ -1,5 +1,4 @@
 using SmartMed.Application.Metier.CabinetPlanning.DTOs;
-using SmartMed.Domain.Entities.DataMetier;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 

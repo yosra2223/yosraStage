@@ -34,7 +34,7 @@ namespace SmartMed.Infrastructure.Persistance.Fix
                     Type = "EndDateFix",
                     ConsultationId = c.Id,
                     Message = $"EndDate fixé à {c.EndDate:yyyy-MM-dd}",
-                    Timestamp = DateTime.UtcNow
+                    Timestamp = DateTime.Now
                 });
             }
 
@@ -50,7 +50,7 @@ namespace SmartMed.Infrastructure.Persistance.Fix
                     Type = "EndDateFix",
                     ConsultationId = c.Id,
                     Message = $"EndDate supprimé (était {c.EndDate:yyyy-MM-dd})",
-                    Timestamp = DateTime.UtcNow
+                    Timestamp = DateTime.Now
                 });
                 c.EndDate = null;
             }
@@ -67,7 +67,7 @@ namespace SmartMed.Infrastructure.Persistance.Fix
                     Type = "RestDaysFix",
                     ConsultationId = c.Id,
                     Message = $"Repos corrigé de {c.RestDays} → 0",
-                    Timestamp = DateTime.UtcNow
+                    Timestamp = DateTime.Now
                 });
                 c.RestDays = 0;
             }

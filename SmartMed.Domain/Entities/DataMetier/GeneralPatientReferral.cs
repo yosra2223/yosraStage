@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralPatientReferral
 {
-    public int Id { get; set; }
-
     public int IdPatient { get; set; }
 
     public int IdMedecinSource { get; set; }
@@ -30,6 +28,8 @@ public partial class GeneralPatientReferral
     public DateOnly DateEnvoi { get; set; }
 
     public string Motif { get; set; }
+
+    public int Id { get; set; }
 
     public virtual GeneralCabinetDocument IdDocumentNavigation { get; set; }
 

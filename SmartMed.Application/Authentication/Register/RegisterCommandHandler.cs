@@ -36,7 +36,7 @@ namespace SmartMed.Application.Authentication.Register
                 PhoneNumber = request.Phone_Number,
                 Birth_Date = request.Birth_Date,
                 Gender = request.Gender,
-                Creation_Date = DateTime.UtcNow,
+                Creation_Date = DateTime.Now,
                 Enabled = true,
                 Id_Cabinet = request.Id_Cabinet,
                 // ?? Identity obligatoires

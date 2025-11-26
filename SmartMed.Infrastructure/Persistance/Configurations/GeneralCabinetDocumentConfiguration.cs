@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralCabinetDocument> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC077F79086C");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC076F026D3A");
 
             entity.ToTable("General_Cabinet_Document");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateCreation)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
@@ -47,7 +46,7 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
 
             entity.HasOne(d => d.IdConsultationNavigation).WithMany(p => p.GeneralCabinetDocuments)
                 .HasForeignKey(d => d.IdConsultation)
-                .HasConstraintName("FK__General_C__Id_Co__4924D839");
+                .HasConstraintName("FK_General_Cabinet_Document_Consultation");
 
             entity.HasOne(d => d.IdPatientNavigation).WithMany(p => p.GeneralCabinetDocuments)
                 .HasForeignKey(d => d.IdPatient)

@@ -11,13 +11,12 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralDocumentQr> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07D6E7CF24");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07F4C6FE05");
 
             entity.ToTable("General_Document_QR");
 
             entity.HasIndex(e => e.Token, "UQ__General___1EB4F817CC4C34BE").IsUnique();
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateCreation)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");

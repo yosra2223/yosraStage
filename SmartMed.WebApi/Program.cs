@@ -11,7 +11,11 @@ using SmartMed.Application.Authentication.Register;
 using SmartMed.Application.Common.Behaviors;
 using SmartMed.Application.Configuration.Database;
 using SmartMed.Application.Configuration.Models.Intelligence;
+using SmartMed.Application.Metier.CabinetPlanning.Validators;
 using SmartMed.Application.Metier.Cabinets.Validators;
+using SmartMed.Application.Metier.Consultations.Validators;
+using SmartMed.Application.Metier.ExamenPhysique.Validators;
+using SmartMed.Application.Metier.Note.Validators;
 using SmartMed.Application.Metier.Patients.Queries;
 using SmartMed.Application.Metier.Patients.Validators;
 using SmartMed.Application.Metier.RendezVous.Validators;
@@ -22,8 +26,6 @@ using SmartMed.Infrastructure.Identity.Contexts;
 using SmartMed.Infrastructure.Persistance.Services;
 using SmartMed.WebApi.Configurations;
 using SmartMed.WebApi.Middleware;
-using SmartMed.Application.Metier.CabinetPlanning.Validators;
-using SmartMed.Application.Metier.Consultations.Validators;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -91,7 +93,14 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateRendezVousCommandVali
 builder.Services.AddValidatorsFromAssemblyContaining<CreateConsultationCommandValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateConsultationCommandValidator>();
 
-// Validators du module CabinetPlanning
+//  Validators du module Notes
+builder.Services.AddValidatorsFromAssemblyContaining<CreateNoteValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateNoteValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<DeleteNoteValidator>();
+
+//  Validators du module ExamenPhysique
+builder.Services.AddValidatorsFromAssemblyContaining<CreateExamenPhysiqueValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateExamenPhysiqueValidator>();
 
 //Log Pour les erreors 
 builder.Services.AddScoped<AppErrorLogger>();

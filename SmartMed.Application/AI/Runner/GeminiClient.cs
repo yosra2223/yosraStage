@@ -100,8 +100,8 @@ namespace SmartMed.Application.AI.Runner
                 Engine = "Gemini",
                 TokensUsed = EstimateTokens(parsed),
                 ElapsedMs = sw.ElapsedMilliseconds,
-                StartedAt = DateTime.UtcNow.AddMilliseconds(-sw.ElapsedMilliseconds),
-                CompletedAt = DateTime.UtcNow
+                StartedAt = DateTime.Now.AddMilliseconds(-sw.ElapsedMilliseconds),
+                CompletedAt = DateTime.Now
             };
         }
 

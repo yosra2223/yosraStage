@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralPatientAllergie
 {
-    public int Id { get; set; }
-
     public int IdPatient { get; set; }
 
     public string NomPatient { get; set; }
@@ -20,6 +18,8 @@ public partial class GeneralPatientAllergie
     public string Reaction { get; set; }
 
     public string Gravite { get; set; }
+
+    public int Id { get; set; }
 
     public virtual GeneralPatient IdPatientNavigation { get; set; }
 }

@@ -74,8 +74,8 @@ namespace SmartMed.Infrastructure.AI
                 Engine = "LocalModel",
                 TokensUsed = response.Length / 4,
                 ElapsedMs = 12,
-                StartedAt = DateTime.UtcNow,
-                CompletedAt = DateTime.UtcNow
+                StartedAt = DateTime.Now,
+                CompletedAt = DateTime.Now
             };
         }
 

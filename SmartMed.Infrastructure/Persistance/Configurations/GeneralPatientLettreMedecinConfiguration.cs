@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralPatientLettreMedecin> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC079230A348");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC078DC013AB");
 
             entity.ToTable("General_Patient_Lettre_Medecin");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DocumentPath).HasMaxLength(1000);
             entity.Property(e => e.IdMedecinDestinataire).HasColumnName("Id_MedecinDestinataire");
             entity.Property(e => e.IdMedecinSource).HasColumnName("Id_MedecinSource");

@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralMessageAttachment> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC073E4A2DFB");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07675ACF8E");
 
             entity.ToTable("General_Message_Attachment");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CheminFichier).HasMaxLength(1000);
             entity.Property(e => e.DateAjout)
                 .HasDefaultValueSql("(getdate())")
@@ -23,11 +22,6 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
             entity.Property(e => e.IdMessage).HasColumnName("Id_Message");
             entity.Property(e => e.NomFichier).HasMaxLength(255);
             entity.Property(e => e.TypeFichier).HasMaxLength(100);
-
-            entity.HasOne(d => d.IdMessageNavigation).WithMany(p => p.GeneralMessageAttachments)
-                .HasForeignKey(d => d.IdMessage)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__General_M__Id_Me__04459E07");
 
             OnConfigurePartial(entity);
         }

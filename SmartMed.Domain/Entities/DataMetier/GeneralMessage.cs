@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralMessage
 {
-    public int Id { get; set; }
-
     public int IdExpediteur { get; set; }
 
     public int IdDestinataire { get; set; }
@@ -31,7 +29,7 @@ public partial class GeneralMessage
 
     public int? LienPatient { get; set; }
 
-    public virtual ICollection<GeneralMessageAttachment> GeneralMessageAttachments { get; set; } = new List<GeneralMessageAttachment>();
+    public int Id { get; set; }
 
     public virtual GeneralPatientConsultation LienConsultationNavigation { get; set; }
 

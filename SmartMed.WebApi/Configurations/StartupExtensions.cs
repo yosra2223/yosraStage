@@ -17,7 +17,12 @@ using SmartMed.Application.Configuration.Database;
 using SmartMed.Application.Configuration.Models.Intelligence;
 using SmartMed.Application.Metier.CabinetPlanning.Interfaces;
 using SmartMed.Application.Metier.Cabinets.Interfaces;
+using SmartMed.Application.Metier.ConsultationPatient.Interfaces;
 using SmartMed.Application.Metier.Consultations.Interfaces;
+using SmartMed.Application.Metier.ExamenPhysique.Interfaces;
+using SmartMed.Application.Metier.Message.Interfaces;
+using SmartMed.Application.Metier.Note.Interfaces;
+using SmartMed.Application.Metier.Ordonnances.Interfaces;
 using SmartMed.Application.Metier.Patients.Interfaces;
 using SmartMed.Application.Metier.RendezVous.Interfaces;
 using SmartMed.Infrastructure;
@@ -101,11 +106,44 @@ namespace SmartMed.WebApi.Configurations
                     Description = "Gestion des Cabinets Planning"
                 });
 
+                options.SwaggerDoc("message", new OpenApiInfo
+                {
+                    Title = "Module Messages",
+                    Version = "v1",
+                    Description = "Gestion des Messages"
+                });
+
+                options.SwaggerDoc("Ordonnances", new OpenApiInfo
+                {
+                    Title = "Module Ordonnances",
+                    Version = "v1",
+                    Description = "Gestion des Ordonnances"
+                });
+
                 options.SwaggerDoc("Patient", new OpenApiInfo
                 {
                     Title = "Module Patient",
                     Version = "v1",
                     Description = "Gestion des patients"
+                });
+                options.SwaggerDoc("ExamenPhysique", new OpenApiInfo
+                {
+                    Title = "Module ExamenPhysique",
+                    Version = "v1",
+                    Description = "Gestion des Examens Physiques"
+                });
+                options.SwaggerDoc("Notes", new OpenApiInfo
+                {
+                    Title = "Module Notes",
+                    Version = "v1",
+                    Description = "Gestion Notes User"
+                });
+
+                options.SwaggerDoc("ConsultationsPatient", new OpenApiInfo
+                {
+                    Title = "Module Consultations Patient",
+                    Version = "v1",
+                    Description = "Gestion Consultations Patient"
                 });
 
                 options.SwaggerDoc("RendezVous", new OpenApiInfo
@@ -240,7 +278,11 @@ namespace SmartMed.WebApi.Configurations
             services.AddScoped<IRendezVousService, GeneralRendezVousService>();
             services.AddScoped<IConsultationService, GeneralConsultationService>();
             services.AddScoped<ICabinetPlanningService, CabinetPlanningService>();
-
+            services.AddScoped<INoteService, GeneralNoteService>();
+            services.AddScoped<IExamenPhysiqueService, GeneralExamenPhysiqueService>();
+            services.AddScoped<IPatientConsultationService, PatientConsultationService>();
+            services.AddScoped<IOrdonnanceService, OrdonnanceService>();
+            services.AddScoped<IMessageService, MessageService>();
         }
         public static async Task RunSmartMedStartupTasksAsync(this IServiceProvider services, ILogger logger)
         {
@@ -292,12 +334,19 @@ namespace SmartMed.WebApi.Configurations
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/CabinetPlanning/swagger.json", "Module Cabinet Planning");
+                c.SwaggerEndpoint("/swagger/ConsultationsPatient/swagger.json", "Module Consultations Patient");
+                c.SwaggerEndpoint("/swagger/Notes/swagger.json", "Module Notes User");
+                c.SwaggerEndpoint("/swagger/ExamenPhysique/swagger.json", "Module Examen Physique Patients");
                 c.SwaggerEndpoint("/swagger/Authentification/swagger.json", "Module Authentification");
                 c.SwaggerEndpoint("/swagger/Cabinet/swagger.json", "Module Cabinet");
                 c.SwaggerEndpoint("/swagger/Patient/swagger.json", "Module Patient");
                 c.SwaggerEndpoint("/swagger/RendezVous/swagger.json", "Module Rendez-vous");
                 c.SwaggerEndpoint("/swagger/IA/swagger.json", "Module Intelligence Artificielle");
                 c.SwaggerEndpoint("/swagger/Consultation/swagger.json", "Module Consultation");
+                c.SwaggerEndpoint("/swagger/message/swagger.json", "Module Messages");
+                c.SwaggerEndpoint("/swagger/Ordonnances/swagger.json", "Module Ordonnances");
+
+
                 c.RoutePrefix = string.Empty;
             });
         }

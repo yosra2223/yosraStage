@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralDocumentType
 {
-    public int Id { get; set; }
-
     public string Code { get; set; }
 
     public string Libelle { get; set; }
@@ -22,6 +20,8 @@ public partial class GeneralDocumentType
     public DateTime DateCreation { get; set; }
 
     public int? OrdreAffichage { get; set; }
+
+    public int Id { get; set; }
 
     public virtual ICollection<GeneralCabinetDocument> GeneralCabinetDocuments { get; set; } = new List<GeneralCabinetDocument>();
 

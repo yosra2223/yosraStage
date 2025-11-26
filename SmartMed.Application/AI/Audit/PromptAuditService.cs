@@ -29,7 +29,7 @@ namespace SmartMed.Application.AI.Audit
                     Prompt = JsonDocument.Parse(promptJson),
                     ReponseIA = response,
                     Engine = engine,
-                    Timestamp = DateTime.UtcNow
+                    Timestamp = DateTime.Now
                 };
 
                 var fileName = $"{DateTime.UtcNow:yyyyMMdd_HHmmss}_{Sanitize(cas.Nom)}.audit.json";

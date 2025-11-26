@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralPatientOrdonnance
 {
-    public int Id { get; set; }
-
     public int IdPatient { get; set; }
 
     public int IdMedecin { get; set; }
@@ -26,6 +24,8 @@ public partial class GeneralPatientOrdonnance
     public string DocumentPath { get; set; }
 
     public bool? IsPortable { get; set; }
+
+    public int Id { get; set; }
 
     public virtual ICollection<GeneralPatientOrdonnanceMedicament> GeneralPatientOrdonnanceMedicaments { get; set; } = new List<GeneralPatientOrdonnanceMedicament>();
 

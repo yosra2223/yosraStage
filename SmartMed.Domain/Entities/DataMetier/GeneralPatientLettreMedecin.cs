@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralPatientLettreMedecin
 {
-    public int Id { get; set; }
-
     public int IdPatient { get; set; }
 
     public int IdMedecinSource { get; set; }
@@ -30,6 +28,8 @@ public partial class GeneralPatientLettreMedecin
     public string DocumentPath { get; set; }
 
     public bool? IsPortable { get; set; }
+
+    public int Id { get; set; }
 
     public virtual GeneralPatient IdPatientNavigation { get; set; }
 }

@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralMessageAttachment
 {
-    public int Id { get; set; }
-
     public int IdMessage { get; set; }
 
     public string NomFichier { get; set; }
@@ -19,5 +17,5 @@ public partial class GeneralMessageAttachment
 
     public DateTime DateAjout { get; set; }
 
-    public virtual GeneralMessage IdMessageNavigation { get; set; }
+    public int Id { get; set; }
 }

@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralCabinetDocument
 {
-    public int Id { get; set; }
-
     public int IdCabinet { get; set; }
 
     public int? IdPatient { get; set; }
@@ -38,6 +36,8 @@ public partial class GeneralCabinetDocument
     public bool? IsPortable { get; set; }
 
     public bool? IsArchive { get; set; }
+
+    public int Id { get; set; }
 
     public virtual ICollection<GeneralDocumentQr> GeneralDocumentQrs { get; set; } = new List<GeneralDocumentQr>();
 

@@ -64,8 +64,8 @@ namespace SmartMed.Infrastructure.AI
                 Engine = "Ollama",
                 TokensUsed = EstimateTokens(response),
                 ElapsedMs = sw.ElapsedMilliseconds,
-                StartedAt = DateTime.UtcNow.AddMilliseconds(-sw.ElapsedMilliseconds),
-                CompletedAt = DateTime.UtcNow
+                StartedAt = DateTime.Now.AddMilliseconds(-sw.ElapsedMilliseconds),
+                CompletedAt = DateTime.Now
             };
         }
         public async Task<string> GetRawResponseAsync(string prompt)

@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralPatientExamenPhysique> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC0728311CE8");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC073C240D1D");
 
             entity.ToTable("General_Patient_ExamenPhysique");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateCreation)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
@@ -28,7 +27,7 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
             entity.HasOne(d => d.IdConsultationNavigation).WithMany(p => p.GeneralPatientExamenPhysiques)
                 .HasForeignKey(d => d.IdConsultation)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__General_P__Id_Co__6B79F03D");
+                .HasConstraintName("FK_General_Patient_ExamenPhysique_Consultation");
 
             entity.HasOne(d => d.IdPatientNavigation).WithMany(p => p.GeneralPatientExamenPhysiques)
                 .HasForeignKey(d => d.IdPatient)

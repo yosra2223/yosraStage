@@ -83,8 +83,8 @@ namespace SmartMed.Application.AI.Runner
                 Engine = "Ollama",
                 TokensUsed = parsed.Length / 4,
                 ElapsedMs = sw.ElapsedMilliseconds,
-                StartedAt = DateTime.UtcNow.AddMilliseconds(-sw.ElapsedMilliseconds),
-                CompletedAt = DateTime.UtcNow
+                StartedAt = DateTime.Now.AddMilliseconds(-sw.ElapsedMilliseconds),
+                CompletedAt = DateTime.Now
             };
         }
 

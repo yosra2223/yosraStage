@@ -27,7 +27,7 @@ namespace SmartMed.Application.AI.Responders
                 Prompt = prompt,
                 Response = $"Réponse IA structurée pour : {prompt}",
                 RawResponse = $"{{ \"raw\": \"Réponse brute pour : {prompt}\" }}",
-                CompletedAt = DateTime.UtcNow,
+                CompletedAt = DateTime.Now,
                 ElapsedMs = 123,
                 Engine = "StructuredResponder",
                 VersionTag = "v1.0",

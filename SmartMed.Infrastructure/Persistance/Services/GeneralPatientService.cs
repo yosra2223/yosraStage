@@ -28,9 +28,9 @@ namespace SmartMed.Infrastructure.Persistance.Services
                 var patients = await _db.GeneralPatients
                     .AsNoTracking()
                     .Where(p =>
-                        (!string.IsNullOrEmpty(p.PhoneNumber) && p.PhoneNumber.ToLower() == value) ||
-                        (!string.IsNullOrEmpty(p.Cin) && p.Cin.ToLower() == value) ||
-                        (!string.IsNullOrEmpty(p.Cnss) && p.Cnss.ToLower() == value)
+                        !string.IsNullOrEmpty(p.PhoneNumber) && p.PhoneNumber.ToLower() == value ||
+                        !string.IsNullOrEmpty(p.Cin) && p.Cin.ToLower() == value ||
+                        !string.IsNullOrEmpty(p.Cnss) && p.Cnss.ToLower() == value
                     )
                     .Select(p => MapToDto(p))
                     .ToListAsync();
@@ -56,9 +56,9 @@ namespace SmartMed.Infrastructure.Persistance.Services
                 var patients = await _db.GeneralPatients
                     .AsNoTracking()
                     .Where(p =>
-                        (!string.IsNullOrEmpty(p.FirstName) && p.FirstName.ToLower().Contains(value)) ||
-                        (!string.IsNullOrEmpty(p.LastName) && p.LastName.ToLower().Contains(value)) ||
-                        (!string.IsNullOrEmpty(p.Email) && p.Email.ToLower().Contains(value))
+                        !string.IsNullOrEmpty(p.FirstName) && p.FirstName.ToLower().Contains(value) ||
+                        !string.IsNullOrEmpty(p.LastName) && p.LastName.ToLower().Contains(value) ||
+                        !string.IsNullOrEmpty(p.Email) && p.Email.ToLower().Contains(value)
                     )
                     .Select(p => MapToDto(p))
                     .ToListAsync();
@@ -252,7 +252,7 @@ namespace SmartMed.Infrastructure.Persistance.Services
                 ConjointBlood = dto.ConjointBlood,
                 Enabled = dto.Enabled ?? true,
                 IdCabinet = dto.Id_Cabinet,
-                CreationDate = dto.CreationDate ?? DateTime.UtcNow
+                CreationDate = dto.CreationDate ?? DateTime.Now
             };
         }
   

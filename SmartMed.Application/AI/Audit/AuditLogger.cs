@@ -23,7 +23,7 @@ namespace SmartMed.Application.AI.Audit
                 AuditId = _random.Next(100000, 999999),
                 TableName = table,
                 Type = type,
-                DateTime = DateTime.UtcNow,
+                DateTime = DateTime.Now,
                 PrimaryKey = key,
                 NewValues = JsonSerializer.Serialize(data),
                 Engine = engine 

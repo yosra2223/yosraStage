@@ -119,8 +119,8 @@ namespace SmartMed.Infrastructure.AI
                 Engine = engineName,
                 TokensUsed = response?.Length / 4 ?? 0,
                 ElapsedMs = stopwatch.ElapsedMilliseconds,
-                StartedAt = DateTime.UtcNow.AddMilliseconds(-stopwatch.ElapsedMilliseconds),
-                CompletedAt = DateTime.UtcNow
+                StartedAt = DateTime.Now.AddMilliseconds(-stopwatch.ElapsedMilliseconds),
+                CompletedAt = DateTime.Now
             };
         }
     }

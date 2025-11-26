@@ -19,7 +19,7 @@ namespace SmartMed.Application.AI.Services
             if (!_latencyMap.ContainsKey(model))
                 _latencyMap[model] = new();
 
-            _latencyMap[model].Add((DateTime.UtcNow, durationMs));
+            _latencyMap[model].Add((DateTime.Now, durationMs));
         }
 
         public long GetAverageLatency(string model)

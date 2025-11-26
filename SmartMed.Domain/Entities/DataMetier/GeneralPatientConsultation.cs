@@ -7,8 +7,6 @@ namespace SmartMed.Domain.Entities.DataMetier;
 
 public partial class GeneralPatientConsultation
 {
-    public int Id { get; set; }
-
     public int IdPatient { get; set; }
 
     public int IdMedecin { get; set; }
@@ -22,6 +20,8 @@ public partial class GeneralPatientConsultation
     public string Motif { get; set; }
 
     public string Conclusion { get; set; }
+
+    public int Id { get; set; }
 
     public virtual ICollection<GeneralCabinetDocument> GeneralCabinetDocuments { get; set; } = new List<GeneralCabinetDocument>();
 

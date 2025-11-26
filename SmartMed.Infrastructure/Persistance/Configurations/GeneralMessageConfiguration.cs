@@ -11,11 +11,10 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
     {
         public void Configure(EntityTypeBuilder<GeneralMessage> entity)
         {
-            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07F5D590D2");
+            entity.HasKey(e => e.Id).HasName("PK__General___3214EC07AB0522E1");
 
             entity.ToTable("General_Message");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateEnvoi)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
@@ -31,7 +30,7 @@ namespace SmartMed.Infrastructure.Persistance.Configurations
 
             entity.HasOne(d => d.LienConsultationNavigation).WithMany(p => p.GeneralMessages)
                 .HasForeignKey(d => d.LienConsultation)
-                .HasConstraintName("FK__General_M__LienC__7F80E8EA");
+                .HasConstraintName("FK_General_Message_Consultation");
 
             entity.HasOne(d => d.LienPatientNavigation).WithMany(p => p.GeneralMessages)
                 .HasForeignKey(d => d.LienPatient)

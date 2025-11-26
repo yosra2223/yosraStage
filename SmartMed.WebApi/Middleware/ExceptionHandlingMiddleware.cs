@@ -5,6 +5,9 @@ using SmartMed.Application.Common.Exceptions;
 using SmartMed.Application.Metier.CabinetPlanning.Exceptions;
 using SmartMed.Application.Metier.Cabinets.Exceptions;
 using SmartMed.Application.Metier.Consultations.Exceptions;
+using SmartMed.Application.Metier.ExamenPhysique.Exceptions;
+using SmartMed.Application.Metier.Message.Exceptions;
+using SmartMed.Application.Metier.Note.Exceptions;
 using SmartMed.Application.Metier.Patients.Exceptions;
 using SmartMed.Domain.Entities.DataMetier;
 using SmartMed.Infrastructure.Persistance.Services;
@@ -177,6 +180,99 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
+            catch (UnauthorizedAccessException ex)
+            {
+                _logger.LogWarning(ex, "Accès non autorisé.");
+                await LogAndRespond(context, ex, HttpStatusCode.Forbidden, "Accès non autorisé", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (NoteNotFoundException ex)
+            {
+                _logger.LogWarning(ex, "Note introuvable : {Id}", ex.Message);
+                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Note introuvable", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+           
+            catch (NoteAlreadyExistsException ex)
+            {
+                _logger.LogWarning(ex, "Note déjà existante.");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Note déjà existante", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (InvalidNoteUpdateException ex)
+            {
+                _logger.LogWarning(ex, "Mise à jour invalide.");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Mise à jour invalide", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (NoteDeletionException ex)
+            {
+                _logger.LogWarning(ex, "Suppression impossible.");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Suppression impossible", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (InvalidExamenPhysiqueUpdateException ex)
+            {
+                _logger.LogWarning(ex, "Mise à jour invalide (ExamenPhysique).");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Mise à jour invalide", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (ExamenPhysiqueDeletionException ex)
+            {
+                _logger.LogWarning(ex, "Suppression impossible (ExamenPhysique).");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Suppression impossible", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (ExamenPhysiqueNotFoundException ex)
+            {
+                _logger.LogWarning(ex, "Examen physique introuvable.");
+                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Examen physique introuvable", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (MessageException ex)
+            {
+                _logger.LogWarning(ex, "Erreur Message : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
+                {
+                    MessageErrorCode.MessageNotFound => HttpStatusCode.NotFound,
+                    MessageErrorCode.AttachmentNotFound => HttpStatusCode.NotFound,
+                    MessageErrorCode.MessageAlreadyRead => HttpStatusCode.BadRequest,
+                    MessageErrorCode.ValidationError => HttpStatusCode.BadRequest,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module Message", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Exception interceptée dans le middleware.");
@@ -201,7 +297,7 @@ namespace SmartMed.WebApi.Middleware
                 Description = ex.GetType().Name,
                 Source = ex.TargetSite?.DeclaringType?.Name,
                 StackTrace = ex.StackTrace,
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.Now,
                 UserId = context.User?.FindFirst("sub")?.Value,
                 RequestPath = context.Request.Path
             };
@@ -216,7 +312,7 @@ namespace SmartMed.WebApi.Middleware
                 error = message,
                 status = (int)statusCode,
                 path = context.Request.Path,
-                timestamp = DateTime.UtcNow,
+                timestamp = DateTime.Now,
                 details = extra
             };
 
