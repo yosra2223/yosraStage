@@ -185,6 +185,15 @@ namespace SmartMed.Infrastructure.Persistance.Services
             if (note == null)
                 throw new NoteNotFoundException(id);
 
+            var affectationUsers = _context.AffectationNoteUsers.Where(a => a.IdNote == id);
+            _context.AffectationNoteUsers.RemoveRange(affectationUsers);
+
+            var affectationPatients = _context.AffectationNotePatients.Where(a => a.IdNote == id);
+            _context.AffectationNotePatients.RemoveRange(affectationPatients);
+
+            var affectationConsultations = _context.AffectationNoteConsultations.Where(a => a.IdNote == id);
+            _context.AffectationNoteConsultations.RemoveRange(affectationConsultations);
+
             _context.GeneralNotes.Remove(note);
             await _context.SaveChangesAsync();
         }

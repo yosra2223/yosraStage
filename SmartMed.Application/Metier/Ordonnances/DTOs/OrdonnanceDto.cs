@@ -2,6 +2,7 @@
 {
     public class OrdonnanceDto
     {
+        public int Id { get; set; }
         public int IdPatient { get; set; }
         public int IdMedecin { get; set; }
         public int? IdConsultation { get; set; }

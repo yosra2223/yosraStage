@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SmartMed.Application.Metier.CabinetPlanning.Commands;
 using SmartMed.Application.Metier.CabinetPlanning.DTOs;
 using SmartMed.Application.Metier.CabinetPlanning.Queries;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -26,48 +27,48 @@ namespace SmartMed.WebApi.Controllers.CabinetPlanning
         /// Crée une période de planning avec des horaires définis.
         /// </summary>
         [HttpPost("schedule-period")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateSchedulePeriod(CreateSchedulePeriodCommand command)
+        public async Task<IActionResult> CreateSchedulePeriod([FromBody] CreateSchedulePeriodCommand command)
         {
             await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
         /// Crée un jour unique avec un shift spécifique.
         /// </summary>
         [HttpPost("schedule-day")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateSingleDayWithShift(CreateSingleDayWithShiftCommand command)
+        public async Task<IActionResult> CreateSingleDayWithShift([FromBody] CreateSingleDayWithShiftCommand command)
         {
             await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
         /// Configure les shifts annuels pour un cabinet.
         /// </summary>
         [HttpPost("schedule-annual")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateAnnualShiftConfiguration(CreateAnnualShiftConfigurationCommand command)
+        public async Task<IActionResult> CreateAnnualShiftConfiguration([FromBody] CreateAnnualShiftConfigurationCommand command)
         {
             await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
         /// Ajoute un jour de fermeture exceptionnelle.
         /// </summary>
         [HttpPost("day-off")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AddDayOff(AddDayOffCommand command)
+        public async Task<IActionResult> AddDayOff([FromBody] AddDayOffCommand command)
         {
             await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -86,7 +87,7 @@ namespace SmartMed.WebApi.Controllers.CabinetPlanning
         /// Génère automatiquement les shifts des week-ends pour une année.
         /// </summary>
         [HttpPost("schedule-weekends")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> ScheduleWeekends([FromBody] ScheduleWeekendRequest request)
         {
@@ -103,7 +104,7 @@ namespace SmartMed.WebApi.Controllers.CabinetPlanning
             );
 
             await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -111,6 +112,7 @@ namespace SmartMed.WebApi.Controllers.CabinetPlanning
         /// </summary>
         [HttpGet("{cabinetId}/calendar")]
         [ProducesResponseType(typeof(List<CabinetCalendarDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<List<CabinetCalendarDto>>> GetCabinetCalendar(
             int cabinetId,
@@ -119,9 +121,17 @@ namespace SmartMed.WebApi.Controllers.CabinetPlanning
             [FromQuery] int? month,
             [FromQuery] int? year)
         {
-            var query = new GetCabinetCalendarQuery(cabinetId, startDate, endDate, month, year);
-            var result = await _mediator.Send(query);
-            return Ok(result);
+            try
+            {
+                var query = new GetCabinetCalendarQuery(cabinetId, startDate, endDate, month, year);
+                var result = await _mediator.Send(query);
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { success = false, message = ex.Message });
+            }
         }
     }
 }
+

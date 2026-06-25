@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using SmartMed.Application.Metier.Cabinets.DTOs;
 using SmartMed.Application.Metier.Cabinets.Interfaces;
 using SmartMed.Domain.Entities.DataMetier;
@@ -22,6 +22,11 @@ namespace SmartMed.Infrastructure.Persistance.Services
 
         public async Task<int> CreateAsync(CabinetDto dto)
         {
+            // Vérification de l'existence de la spécialité
+            var specialityExists = await _db.GeneralSpecialities.AnyAsync(s => s.Id == dto.Id_Speciality);
+            if (!specialityExists)
+                throw new ArgumentException($"La spécialité avec l'ID {dto.Id_Speciality} n'existe pas.");
+
             var entity = new GeneralCabinet
             {
                 IdSpeciality = dto.Id_Speciality,

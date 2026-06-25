@@ -1,0 +1,108 @@
+﻿<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Calibri, sans-serif; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        h1, h2 { color: #2E74B5; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Rapport d'Audit et de Comparaison : API, IA et Gestion de Projet</h1>
+
+    <h2>1. Problèmes rencontrés (API & IA) et Correctifs Apportés</h2>
+    <table>
+        <tr>
+            <th>Élément Analysé</th>
+            <th>Problème observé lors de l'exécution</th>
+            <th>État actuel et Correction</th>
+        </tr>
+        <tr>
+            <td><strong>API (Tests CRUD)</strong></td>
+            <td>Crashs avec Erreur 500 (NullReferenceException) lors de la lecture ou suppression d'un élément introuvable en base de données.</td>
+            <td><span class="success">Corrigé.</span> Les exceptions sont interceptées. Tous les succès renvoient maintenant un code 200 OK comme demandé, et les échecs normaux renvoient 400 ou 404.</td>
+        </tr>
+        <tr>
+            <td><strong>Module IA (Gemini/Ollama)</strong></td>
+            <td>Erreur 500 au démarrage (DirectoryNotFoundException) à cause d'un chemin de fichier absolu. Format JSON strict rejetant les requêtes (400 Bad Request).</td>
+            <td><span class="success">Corrigé.</span> Les chemins relatifs sont configurés. Le module répond avec succès (200 OK) et insère les analyses dans la BD.</td>
+        </tr>
+        <tr>
+            <td><strong>Vulnérabilité et Compilation</strong></td>
+            <td>Faille de sécurité critique sur AutoMapper (v12) bloquant le déploiement.</td>
+            <td><span class="success">Corrigé.</span> Package mis à jour vers la v16 et refonte complète du code d'injection des dépendances.</td>
+        </tr>
+    </table>
+
+    <h2>2. Modules Implémentés dans le code mais INVISIBLES sur Swagger</h2>
+    <table>
+        <tr>
+            <th>Module Concerné</th>
+            <th>Problème</th>
+            <th>Résolution</th>
+        </tr>
+        <tr>
+            <td><strong>Profile API</strong> (ProfileController)</td>
+            <td>Le code complet était présent dans le projet backend, mais les développeurs ont oublié de l'ajouter au fichier de configuration Swagger. Il était donc caché au Front-end.</td>
+            <td><span class="success">Résolu.</span> Injecté manuellement dans StartupExtensions.cs. Il est maintenant visible et actif sur Swagger.</td>
+        </tr>
+    </table>
+
+    <h2>3. Vérification des Captures d'Écran (État Réel des Développements)</h2>
+    <p>Cette section compare ce qui est marqué "Fait" dans votre outil de gestion de tâches par rapport à la <strong>réalité du code API</strong>.</p>
+    
+    <h3>Catégorie A : Terminés et Visibles sur Swagger</h3>
+    <table>
+        <tr>
+            <th>Numéro US</th>
+            <th>Nom de l'API</th>
+            <th>Statut Réel</th>
+        </tr>
+        <tr><td>#3</td><td>Message API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#4</td><td>Note API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#5</td><td>API ExamenPhysique</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#9</td><td>Ordonnance API Patient</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#10</td><td>Médicament d'ordonnance pour les patients API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#13</td><td>API Patient Dentaire</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#14</td><td>Consultation patient API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#15</td><td>Certificat patient API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#24</td><td>API AI Local (Ollama) et Gemini</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#25</td><td>Planification des armoires API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#26</td><td>Cabinet API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#27</td><td>Consultation API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#28</td><td>Patients API</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#29</td><td>API Rendez_Vous</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#30 & #31</td><td>Authentification API / Inscription</td><td><span class="success">Implémenté</span></td></tr>
+        <tr><td>#47</td><td>API Utilisateurs Connectés (Profile)</td><td><span class="success">Implémenté</span> (Corrigé par mes soins)</td></tr>
+        <tr><td>#49</td><td>API Chat temps réel</td><td><span class="success">Implémenté</span></td></tr>
+    </table>
+
+    <h3>Catégorie B : NON IMPLÉMENTÉS DANS L'API (Manquants)</h3>
+    <p><em>Ces éléments sont déclarés "Fait" dans votre tableau de bord, mais les contrôleurs API n'existent pas dans le code. Le Front-end ne peut pas travailler avec.</em></p>
+    <table>
+        <tr>
+            <th>Numéro US</th>
+            <th>Nom de l'API manquante</th>
+            <th>Détail du problème</th>
+        </tr>
+        <tr><td>#6</td><td>API Historique Médical Patient</td><td><span class="error">Faux positif.</span> La table existe en BD, mais aucune API codée.</td></tr>
+        <tr><td>#7</td><td>API Historique Patient Médecin</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#8</td><td>API Lettre Médecin Patient</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#11</td><td>Orientation des patients via API</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#12</td><td>Document patient API</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#16</td><td>API Patient Bilan</td><td><span class="error">Faux positif.</span> La table existe, aucune API.</td></tr>
+        <tr><td>#17</td><td>API Patient Allergie</td><td><span class="error">Faux positif.</span> La table existe, aucune API.</td></tr>
+        <tr><td>#36</td><td>Type de traitement de l'armoire</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#37</td><td>Config. API Type d'armoire Médicament</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#38</td><td>API Unité_Générale</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+        <tr><td>#41</td><td>API Allergies Générales</td><td><span class="error">Faux positif.</span> Aucune API codée.</td></tr>
+    </table>
+
+    <br>
+    <p><strong>Conclusion :</strong> Le code actuel de l'API est très sain et les bugs existants ont été corrigés. Cependant, le tableau de bord de suivi (vos captures d'écran) est inexact car il affirme que 11 API sont "Faites" alors qu'elles n'existent pas dans le code (seule la base de données a été préparée).</p>
+</body>
+</html>

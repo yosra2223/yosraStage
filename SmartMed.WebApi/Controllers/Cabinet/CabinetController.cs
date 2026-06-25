@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SmartMed.Application.Metier.Cabinets.Commands;
@@ -11,7 +11,7 @@ namespace SmartMed.WebApi.Controllers.Cabinet
     [ApiController]
     [Route("api/cabinets")]
     [ApiExplorerSettings(GroupName = "Cabinet")]
-    [Tags("Cabinets médicaux")]
+    [Tags("Cabinets mÃ©dicaux")]
     public class CabinetsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -21,7 +21,7 @@ namespace SmartMed.WebApi.Controllers.Cabinet
             _mediator = mediator;
         }
 
-        /// <summary>Récupère tous les cabinets médicaux.</summary>
+        /// <summary>RÃ©cupÃ¨re tous les cabinets mÃ©dicaux.</summary>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -31,20 +31,20 @@ namespace SmartMed.WebApi.Controllers.Cabinet
             return Ok(result);
         }
 
-        /// <summary>Récupère un cabinet par son ID.</summary>
+        /// <summary>RÃ©cupÃ¨re un cabinet par son ID.</summary>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CabinetDto))]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById(int id)
         {
             if (id <= 0)
-                return BadRequest("L'ID doit être supérieur à 0.");
+                return BadRequest("L'ID doit Ãªtre supÃ©rieur Ã  0.");
 
             var result = await _mediator.Send(new GetCabinetByIdQuery(id));
             return Ok(result);
         }
 
-        /// <summary>Crée un nouveau cabinet médical.</summary>
+        /// <summary>CrÃ©e un nouveau cabinet mÃ©dical.</summary>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -53,36 +53,47 @@ namespace SmartMed.WebApi.Controllers.Cabinet
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetById), new { id }, new { Id = id });
+            try
+            {
+                var id = await _mediator.Send(command);
+                return CreatedAtAction(nameof(GetById), new { id }, new { Id = id });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = "Erreur interne lors de la création du cabinet.", Details = ex.Message });
+            }
         }
 
-        /// <summary>Met à jour les informations d’un cabinet existant.</summary>
+        /// <summary>Met Ã  jour les informations dâ€™un cabinet existant.</summary>
         [HttpPut("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateCabinetCommand command)
         {
             if (id != command.Id)
-                return BadRequest("L'ID dans l'URL ne correspond pas à l'ID du corps.");
+                return BadRequest("L'ID dans l'URL ne correspond pas Ã  l'ID du corps.");
 
             var success = await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
-        /// <summary>Supprime un cabinet médical par son ID.</summary>
+        /// <summary>Supprime un cabinet mÃ©dical par son ID.</summary>
         [HttpDelete("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
 
         //[Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             if (id <= 0)
-                return BadRequest("L'ID doit être supérieur à 0.");
+                return BadRequest("L'ID doit Ãªtre supÃ©rieur Ã  0.");
 
             var success = await _mediator.Send(new DeleteCabinetCommand(id));
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>Recherche des cabinets par nom.</summary>
@@ -92,7 +103,7 @@ namespace SmartMed.WebApi.Controllers.Cabinet
         public async Task<IActionResult> Search([FromQuery] string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                return BadRequest("Le paramètre 'name' est requis.");
+                return BadRequest("Le paramÃ¨tre 'name' est requis.");
 
             var all = await _mediator.Send(new GetAllCabinetsQuery());
             var filtered = all
@@ -106,3 +117,4 @@ namespace SmartMed.WebApi.Controllers.Cabinet
         }
     }
 }
+

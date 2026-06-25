@@ -17,12 +17,16 @@ using SmartMed.Application.Configuration.Database;
 using SmartMed.Application.Configuration.Models.Intelligence;
 using SmartMed.Application.Metier.CabinetPlanning.Interfaces;
 using SmartMed.Application.Metier.Cabinets.Interfaces;
+using SmartMed.Application.Metier.Chat.Interfaces;
 using SmartMed.Application.Metier.ConsultationPatient.Interfaces;
 using SmartMed.Application.Metier.Consultations.Interfaces;
 using SmartMed.Application.Metier.ExamenPhysique.Interfaces;
 using SmartMed.Application.Metier.Message.Interfaces;
 using SmartMed.Application.Metier.Note.Interfaces;
+using SmartMed.Application.Metier.OrdonnanceMedicament.Interfaces;
 using SmartMed.Application.Metier.Ordonnances.Interfaces;
+using SmartMed.Application.Metier.PatientCertificat.Interfaces;
+using SmartMed.Application.Metier.PatientDentaire.Interfaces;
 using SmartMed.Application.Metier.Patients.Interfaces;
 using SmartMed.Application.Metier.RendezVous.Interfaces;
 using SmartMed.Infrastructure;
@@ -31,6 +35,7 @@ using SmartMed.Infrastructure.Identity.Services;
 using SmartMed.Infrastructure.Persistance.Audit;
 using SmartMed.Infrastructure.Persistance.Fix;
 using SmartMed.Infrastructure.Persistance.Services;
+using SmartMedIA.Infra.Services.Chat;
 using System.Reflection;
 using System.Text;
 
@@ -85,11 +90,32 @@ namespace SmartMed.WebApi.Configurations
                 options.DocInclusionPredicate((groupName, apiDesc) =>
                     apiDesc.GroupName != null && apiDesc.GroupName == groupName);
 
+                options.SwaggerDoc("Profile", new OpenApiInfo
+                {
+                    Title = "Module Profile",
+                    Version = "v1",
+                    Description = "Gestion des Profils Utilisateurs"
+                });
+
                 options.SwaggerDoc("Authentification", new OpenApiInfo
                 {
                     Title = "Module Authentification",
                     Version = "v1",
                     Description = "Endpoints liés à l'identité, login, register, etc."
+                });
+
+                options.SwaggerDoc("Chat", new OpenApiInfo
+                {
+                    Title = "Module Chat Temps Réel",
+                    Version = "v1",
+                    Description = "Gestion Chat Temps Réel"
+                });
+
+                options.SwaggerDoc("OrdonnanceMedicament", new OpenApiInfo
+                {
+                    Title = "Module Ordonnance Medicaments",
+                    Version = "v1",
+                    Description = "Gestion des Medicament dans un Ordonnance"
                 });
 
                 options.SwaggerDoc("Cabinet", new OpenApiInfo
@@ -104,6 +130,13 @@ namespace SmartMed.WebApi.Configurations
                     Title = "Module CabinetPlanning",
                     Version = "v1",
                     Description = "Gestion des Cabinets Planning"
+                });
+
+                options.SwaggerDoc("patientcertificats", new OpenApiInfo
+                {
+                    Title = "Module patient certificats",
+                    Version = "v1",
+                    Description = "Gestion des certificats"
                 });
 
                 options.SwaggerDoc("message", new OpenApiInfo
@@ -165,6 +198,20 @@ namespace SmartMed.WebApi.Configurations
                     Title = "Module Consultation",
                     Version = "v1",
                     Description = "Gestion des Consultations"
+                });
+
+                options.SwaggerDoc("Patientsdentaire", new OpenApiInfo
+                {
+                    Title = "Module Patients dentaire",
+                    Version = "v1",
+                    Description = "Gestion des Patients dentaire"
+                });
+
+                options.SwaggerDoc("PatientAllergie", new OpenApiInfo
+                {
+                    Title = "Module Patient Allergie",
+                    Version = "v1",
+                    Description = "Gestion des Allergies du Patient"
                 });
 
                 options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -283,6 +330,14 @@ namespace SmartMed.WebApi.Configurations
             services.AddScoped<IPatientConsultationService, PatientConsultationService>();
             services.AddScoped<IOrdonnanceService, OrdonnanceService>();
             services.AddScoped<IMessageService, MessageService>();
+            services.AddScoped<IOrdonnanceMedicamentService, OrdonnanceMedicamentService>();
+            services.AddScoped<IPatientCertificatService, PatientCertificatService>();
+            services.AddScoped<IPatientDentaireService, PatientDentaireService>();
+            // Service Chat
+            services.AddScoped<IChatService, ChatService>();          // service métier Chat
+            services.AddScoped<NotificationService>();                // service de notifications
+            services.AddSignalR();                                    // injection pour ChatHub (SignalR)
+
         }
         public static async Task RunSmartMedStartupTasksAsync(this IServiceProvider services, ILogger logger)
         {
@@ -337,6 +392,7 @@ namespace SmartMed.WebApi.Configurations
                 c.SwaggerEndpoint("/swagger/ConsultationsPatient/swagger.json", "Module Consultations Patient");
                 c.SwaggerEndpoint("/swagger/Notes/swagger.json", "Module Notes User");
                 c.SwaggerEndpoint("/swagger/ExamenPhysique/swagger.json", "Module Examen Physique Patients");
+                c.SwaggerEndpoint("/swagger/Profile/swagger.json", "Module Profile");
                 c.SwaggerEndpoint("/swagger/Authentification/swagger.json", "Module Authentification");
                 c.SwaggerEndpoint("/swagger/Cabinet/swagger.json", "Module Cabinet");
                 c.SwaggerEndpoint("/swagger/Patient/swagger.json", "Module Patient");
@@ -345,10 +401,14 @@ namespace SmartMed.WebApi.Configurations
                 c.SwaggerEndpoint("/swagger/Consultation/swagger.json", "Module Consultation");
                 c.SwaggerEndpoint("/swagger/message/swagger.json", "Module Messages");
                 c.SwaggerEndpoint("/swagger/Ordonnances/swagger.json", "Module Ordonnances");
-
+                c.SwaggerEndpoint("/swagger/OrdonnanceMedicament/swagger.json", "Module Medicaments Ordonnance");
+                c.SwaggerEndpoint("/swagger/Chat/swagger.json", "Module Chat Temps Réel");
+                c.SwaggerEndpoint("/swagger/patientcertificats/swagger.json", "Module patients Certificats");
+                c.SwaggerEndpoint("/swagger/Patientsdentaire/swagger.json", "Module Patients dentaire");
 
                 c.RoutePrefix = string.Empty;
             });
         }
     }
 }
+

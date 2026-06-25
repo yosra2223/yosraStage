@@ -23,10 +23,10 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Crée une nouvelle note et retourne son Id.
+        /// CrÃ©e une nouvelle note et retourne son Id.
         /// </summary>
-        /// <param name="command">Commande de création de note</param>
-        /// <returns>Id de la note créée</returns>
+        /// <param name="command">Commande de crÃ©ation de note</param>
+        /// <returns>Id de la note crÃ©Ã©e</returns>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -37,7 +37,7 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Récupère une note par son Id.
+        /// RÃ©cupÃ¨re une note par son Id.
         /// </summary>
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(NoteDto))]
@@ -50,7 +50,7 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Récupère toutes les notes liées à un utilisateur.
+        /// RÃ©cupÃ¨re toutes les notes liÃ©es Ã  un utilisateur.
         /// </summary>
         [HttpGet("user/{idUser}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<NoteDto>))]
@@ -62,7 +62,7 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Récupère toutes les notes liées à un patient.
+        /// RÃ©cupÃ¨re toutes les notes liÃ©es Ã  un patient.
         /// </summary>
         [HttpGet("patient/{idPatient}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<NoteDto>))]
@@ -74,7 +74,7 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Récupère toutes les notes liées à une consultation.
+        /// RÃ©cupÃ¨re toutes les notes liÃ©es Ã  une consultation.
         /// </summary>
         [HttpGet("consultation/{idConsultation}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<NoteDto>))]
@@ -86,7 +86,7 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Récupère toutes les notes par type.
+        /// RÃ©cupÃ¨re toutes les notes par type.
         /// </summary>
         [HttpGet("type/{idType}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<NoteDto>))]
@@ -98,10 +98,10 @@ namespace SmartMed.WebApi.Controllers.Notes
         }
 
         /// <summary>
-        /// Met à jour une note existante.
+        /// Met Ã  jour une note existante.
         /// </summary>
-        /// <param name="id">Id de la note à modifier</param>
-        /// <param name="command">Commande de mise à jour</param>
+        /// <param name="id">Id de la note Ã  modifier</param>
+        /// <param name="command">Commande de mise Ã  jour</param>
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -110,10 +110,10 @@ namespace SmartMed.WebApi.Controllers.Notes
         public async Task<IActionResult> Update(int id, [FromBody] UpdateNoteCommand command)
         {
             if (id != command.Id)
-                return BadRequest("Id de la note incohérent.");
+                return BadRequest("Id de la note incohÃ©rent.");
 
             await _mediator.Send(command);
-            return Ok("Note mise à jour avec succès.");
+            return Ok("Note mise Ã  jour avec succÃ¨s.");
         }
 
         /// <summary>
@@ -124,9 +124,19 @@ namespace SmartMed.WebApi.Controllers.Notes
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id)
         {
-            var command = new DeleteNoteCommand(id);
-            await _mediator.Send(command);
-            return Ok("Note supprimée avec succès.");
+            try
+            {
+                var command = new DeleteNoteCommand(id);
+                await _mediator.Send(command);
+                return Ok("Note supprimÃ©e avec succÃ¨s.");
+            }
+            catch (Exception ex) when (ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase)
+                                    || ex.Message.Contains("introuvable", StringComparison.OrdinalIgnoreCase)
+                                    || ex.Message.Contains("n'existe pas", StringComparison.OrdinalIgnoreCase))
+            {
+                return NotFound($"Note avec l'Id {id} introuvable.");
+            }
         }
     }
 }
+

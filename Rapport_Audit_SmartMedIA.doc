@@ -1,0 +1,127 @@
+# 🏥 RAPPORT D'AUDIT GLOBAL - SmartMedIA
+
+**Date de l'audit** : 23 Juin 2026
+**Cible** : Projet SmartMedIA (API Backend .NET 9.0)
+
+---
+
+## 1. Résumé Exécutif
+L'audit du projet **SmartMedIA** révèle une base technique moderne et bien architecturée (Clean Architecture, CQRS) avec une intégration prometteuse des modèles IA (Gemini, Ollama). Toutefois, le projet souffre de **problèmes critiques majeurs** qui empêchent son fonctionnement :
+- **Swagger est inopérant** (le fichier `swagger.json` généré est totalement vide).
+- **Instabilité des APIs** : La très grande majorité des appels API aboutit à des erreurs `400 Bad Request` ou `500 Internal Server Error`.
+- **Dette technique importante** : 147 avertissements à la compilation et une vulnérabilité de sécurité élevée.
+- **Décalage avec le Backlog** : Les User Stories actuelles (Facture, QR Code, Type Document) ne sont pas du tout entamées dans le code source.
+- **Mauvaise configuration** : Les chemins d'accès vers les prompts IA sont codés en dur (en absolu) dans le fichier de configuration, ce qui fait planter l'application sur un autre poste.
+
+---
+
+## 2. Architecture du Projet
+**Technologies & Dépendances identifiées** :
+- **Framework** : .NET 9.0 (ASP.NET Core Web API)
+- **Architecture** : Clean Architecture divisée en 4 couches (`WebApi`, `Application`, `Domain`, `Infrastructure`).
+- **Bases de données** : Entity Framework Core (SQL Server) avec 3 contextes (`MedicalDb`, `IntelligenceDb`, `ChatDb`).
+- **Patterns** : CQRS (via `MediatR`), Validation (via `FluentValidation`).
+- **Authentification** : ASP.NET Core Identity + JWT.
+- **Temps réel** : SignalR (`ChatHub`).
+
+**Configurations (`appsettings.json`)** :
+- ⚠️ **CRITIQUE** : Le chemin vers les Prompts IA est absolu : `"Prompts": "C:\\Users\\mohamed.grira\\Desktop\\SmartMedIA BACK GIT\\SmartMedIA\\SmartMed.WebApi\\Prompts"`. Cela plantera inévitablement sur d'autres environnements (comme c'est le cas sur votre poste actuel).
+- Clés API Google Gemini présentes en clair (Risque de sécurité).
+
+---
+
+## 3. Analyse des API
+
+| Module | Contrôleur | Endpoint Exemple | Méthode | Visible Swagger | Fonctionnelle | Statut |
+|---|---|---|---|---|---|---|
+| **CabinetPlanning** | `CabinetPlanningController` | `/api/CabinetPlanning/schedule-day` | POST | ❌ Non | ❌ (400, 500) | Cassé |
+| **Consultations** | `ConsultationController` | `/api/consultations` | POST | ❌ Non | ❌ (400, 404) | Cassé |
+| **Notes** | `NotesController` | `/api/Notes` | POST | ❌ Non | ⚠️ (GET=200, POST=400) | Partiel |
+| **Auth** | `AuthController` | `/api/Auth/register` | POST | ❌ Non | ❌ (500, 400) | Cassé |
+| **Cabinet** | `CabinetController` | `/api/cabinets` | POST | ❌ Non | ⚠️ (GET=200, POST=400) | Partiel |
+| **IA** | `AIController` | `/api/AI/Response-ollama` | GET | ❌ Non | ❌ (400) | Erreur |
+| **Messages/Chat** | `ChatController` | `/api/Chat/send` | POST | ❌ Non | ❌ (500, 400) | Cassé |
+| **Ordonnances** | `OrdonnancesController` | `/api/Ordonnances` | POST | ❌ Non | ❌ (500) | Cassé |
+
+---
+
+## 4. Analyse Swagger
+
+**Statut : 🚨 CRITIQUE**
+- **Swagger ne démarre pas correctement** et le fichier de définition `swagger.json` est **vide (0 octets)**.
+- Un script de détection PowerShell n'a trouvé aucune API publique sans attributs HTTP, ce qui signifie que l'erreur provient probablement d'un conflit de routage (deux routes identiques) ou d'une mauvaise configuration de la génération de la documentation XML.
+
+---
+
+## 5. Analyse des Fonctionnalités IA
+
+| Fonction IA | Service | Modèle Utilisé | Endpoint Associé | Statut Réel |
+|---|---|---|---|---|
+| Moteur Central | `SmartMedEngineService` | `gemini-2.5-flash` / `medic-ollama` | `/api/AI/gemini-net` | ❌ Erreur 400 |
+| Réponse Locale | Ollama | `medic-ollama` | `/api/AI/Response-ollama` | ❌ Erreur 400 |
+| Sync DB IA | Custom | N/A | `/api/AI/gemini-Sync-DB` | ❌ Erreur 400 |
+
+---
+
+## 6. Analyse des Prompts
+
+- **Fichiers identifiés** : `Auto.json`, `CasTest01.json`, `Test.json`, `cas-temp.json`.
+- **Qualité des prompts** : Très bonne.
+- **Problème** : Les prompts ne peuvent pas être chargés à cause de l'erreur de chemin absolu dans `appsettings.json` (`DirectoryNotFoundException`).
+
+---
+
+## 7. Analyse du Backlog
+
+| User Story | Fonctionnalité | API | Implémentée | % Réal. | Commentaire |
+|---|---|---|---|---|---|
+| **#22** Type document API | Type document | N/A | ❌ Non | 0% | Introuvable |
+| **#23** Document API_QR | QR Code | N/A | ❌ Non | 0% | Introuvable |
+| **#35** Consult. générale | Consultation | `/api/consultations` | ⚠️ Partielle | 20% | Renvoie 400/404 |
+| **#40** Dispositifs config | Configurations | N/A | ❌ Non | 0% | Introuvable |
+| **#19** Infos cabinet | Cabinet | `/api/cabinets` | ⚠️ Partielle | 30% | Partiellement fonctionnelle |
+| **#39** API Facture | Facturation | N/A | ❌ Non | 0% | Aucun contrôleur Facture |
+
+---
+
+## 8. Matrice de Traçabilité Backlog ↔ Code ↔ IA
+
+| User Story | Contrôleur | Service | Swagger | IA associée | Statut Global |
+|---|---|---|---|---|---|
+| #22 Type doc | ❌ Absent | ❌ Absent | ❌ | - | 🔴 À démarrer |
+| #39 Facture | ❌ Absent | ❌ Absent | ❌ | - | 🔴 À démarrer |
+| #35 Consult. | `ConsultationController` | `ConsultationService` | ❌ | ⚠️ Désactivée | 🟡 En développement |
+| IA Diagnostic | `AIController` | `SmartMedEngineService` | ❌ | ✅ `Test.json` | 🔴 Bloqué (Erreur chemin) |
+
+---
+
+## 9. Analyse des Erreurs et Risques Techniques
+
+- `warning NU1903` : Le package **AutoMapper 12.0.1** présente une **vulnérabilité de gravité élevée connue**.
+- Omniprésence de l'erreur `CS8602: Déréférencement d'une éventuelle référence null` (ex: `CabinetPlanningService.cs:619`). C'est la cause racine de la majorité des **NullReferenceException** (Erreurs 500).
+
+---
+
+## 10. Test de Cohérence Générale
+
+- **API ↔ Swagger** : **INCOHÉRENCE MAJEURE**. Swagger est vide.
+- **IA ↔ Prompt** : **INCOHÉRENCE**. Fichiers présents, mais inaccessibles par le code à cause de configurations en dur.
+- **Backlog ↔ Code** : **INCOHÉRENCE**. Les priorités (#39 Facture, #22 Type Doc) sont totalement absentes.
+
+---
+
+## 11. Rapport Final et Recommandations (Plan d'Action)
+
+### 🔴 Priorité Haute (Immédiat)
+1. **Ressusciter Swagger** : Sans Swagger, le Front-End ne peut pas avancer. Enquêtez sur les options dans `AddSmartMedSwagger()` et corrigez les conflits de route.
+2. **Corriger les chemins AI absolus** : Dans `appsettings.json`, remplacez : `"Prompts": "C:\\Users\\mohamed.grira\\..."` par `"Prompts": "Prompts"`.
+3. **Mettre à jour AutoMapper**.
+
+### 🟡 Priorité Moyenne
+1. **Éliminer les Erreurs 500** : Traitez les warnings `CS8602` (références nulles).
+2. **Aligner les retours API (Erreurs 400)** : Les erreurs 400 proviennent souvent d'une mauvaise validation métier. 
+
+### 🟢 Priorité Basse
+1. **Démarrer le Backlog** : Créer les entités et contrôleurs pour `Facture`, `Document API_QR` et `Type de document`.
+
+**Estimation de l'avancement global du projet : 40%**

@@ -1,0 +1,29 @@
+--- CE QUI N'EST PAS ENCORE IMPLÉMENTÉ SELON LE BACKLOG ---
+
+1. TOTALEMENT ABSENT DU CODE (0% réalisé)
+Ces éléments n'ont aucune entité, aucun contrôleur et aucun service de créé. Il faut les démarrer de zéro :
+
+- User Story #22 : Type document API
+  * Objectif : Gérer les différents types de documents.
+  * Statut : Aucun fichier ou code trouvé à ce sujet.
+
+- User Story #23 : Document API_QR
+  * Objectif : Génération et gestion des QR Codes pour les documents.
+  * Statut : Aucune logique d'implémentation de QR Code n'est présente dans le backend.
+
+- User Story #39 : API Facture
+  * Objectif : Gestion de la facturation.
+  * Statut : Aucun 'FactureController' ni aucune table de facturation configurée dans la base de données.
+
+- User Story #40 : Dispositifs config
+  * Objectif : Gestion des configurations pour les dispositifs.
+  * Statut : Absolument rien n'a été codé pour cette partie.
+
+2. TRÈS PARTIELLEMENT IMPLÉMENTÉ (Incomplet et avec bugs)
+Ces éléments existent sous forme de brouillon, mais ne fonctionnent pas correctement :
+
+- User Story #35 : Consultation générale (≈ 20%)
+  * Le contrôleur existe (ConsultationController), mais les méthodes ne sont pas finies et retournent souvent des erreurs 400 (Bad Request) ou 404 (Not Found). L'IA de diagnostic associée est actuellement bloquée.
+
+- User Story #19 : Infos cabinet (≈ 30%)
+  * Le contrôleur existe (CabinetController), mais la partie planning et création (POST) provoque des plantages. Seule la lecture (GET) fonctionne à peu près.

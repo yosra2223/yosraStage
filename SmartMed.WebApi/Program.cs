@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -13,19 +13,24 @@ using SmartMed.Application.Configuration.Database;
 using SmartMed.Application.Configuration.Models.Intelligence;
 using SmartMed.Application.Metier.CabinetPlanning.Validators;
 using SmartMed.Application.Metier.Cabinets.Validators;
+using SmartMed.Application.Metier.Chat.Commands;
 using SmartMed.Application.Metier.Consultations.Validators;
 using SmartMed.Application.Metier.ExamenPhysique.Validators;
 using SmartMed.Application.Metier.Note.Validators;
+using SmartMed.Application.Metier.PatientCertificat.Commands;
+using SmartMed.Application.Metier.PatientDentaire.Commands;
 using SmartMed.Application.Metier.Patients.Queries;
 using SmartMed.Application.Metier.Patients.Validators;
 using SmartMed.Application.Metier.RendezVous.Validators;
 using SmartMed.Domain.Entities.DataIdentity.Role;
 using SmartMed.Domain.Entities.DataIdentity.Users;
 using SmartMed.Infrastructure.Context;
+using SmartMed.Infrastructure.ContextChat;
 using SmartMed.Infrastructure.Identity.Contexts;
 using SmartMed.Infrastructure.Persistance.Services;
 using SmartMed.WebApi.Configurations;
 using SmartMed.WebApi.Middleware;
+using SmartMedIA.Infra.Services.Chat;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +42,9 @@ builder.Logging.SetMinimumLevel(LogLevel.Debug);
 //  Configuration EF Core pour la base Identity
 builder.Services.AddDbContext<IdentityContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MedicalDb")));
+
+builder.Services.AddDbContext<ChatDBContext>(
+        options => options.UseSqlServer(builder.Configuration.GetConnectionString("ChatDb")));
 
 // Configuration EF Core pour la base métier principale
 builder.Services.AddDbContext<SmartMedDbContext>(options =>
@@ -81,9 +89,11 @@ builder.Services.AddSmartMedServices(builder.Configuration);
 //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(RegisterCommand).Assembly));
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(
     typeof(RegisterCommand).Assembly,
-    typeof(SearchPatientsQuery).Assembly
+    typeof(SearchPatientsQuery).Assembly,
+        typeof(SendMessageCommand).Assembly
 ));
-
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateCertificatCommand).Assembly));
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateDentaireCommand).Assembly));
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterCommandValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateCabinetCommandValidator>();
@@ -92,8 +102,6 @@ builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBeh
 builder.Services.AddValidatorsFromAssemblyContaining<CreateRendezVousCommandValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateConsultationCommandValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateConsultationCommandValidator>();
-
-//  Validators du module Notes
 builder.Services.AddValidatorsFromAssemblyContaining<CreateNoteValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateNoteValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<DeleteNoteValidator>();
@@ -101,18 +109,27 @@ builder.Services.AddValidatorsFromAssemblyContaining<DeleteNoteValidator>();
 //  Validators du module ExamenPhysique
 builder.Services.AddValidatorsFromAssemblyContaining<CreateExamenPhysiqueValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateExamenPhysiqueValidator>();
-
 //Log Pour les erreors 
 builder.Services.AddScoped<AppErrorLogger>();
 
 // Contrôleurs + AutoMapper
 builder.Services.AddControllers();
-builder.Services.AddAutoMapper(typeof(LoginCommandHandler).Assembly);
+builder.Services.AddAutoMapper(config => config.AddMaps(typeof(LoginCommandHandler).Assembly));
 
 // Binder des options IA
 builder.Services.Configure<SmartMedEngineOptions>(
     builder.Configuration.GetSection("SmartMedEngineOptions"));
-
+// Pour Le chat autorise toutes les origines
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials()
+              .SetIsOriginAllowed(_ => true); // autorise toutes les origines
+    });
+});
 
 var app = builder.Build();
 
@@ -208,6 +225,10 @@ app.UseAuthorization();
 
 // Mapping des contrôleurs
 app.MapControllers();
+
+// Mapping du ChatHub (SignalR)
+app.UseCors();
+app.MapHub<ChatHub>("/chatHub");
 
 // Démarrage de l’application
 app.Run();

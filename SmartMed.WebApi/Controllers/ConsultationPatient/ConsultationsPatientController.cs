@@ -81,13 +81,13 @@ namespace SmartMed.WebApi.Controllers.ConsultationPatient
         /// <param name="id">Id de la consultation.</param>
         /// <param name="dto">Les données mises à jour.</param>
         [HttpPut("{id}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Update(int id, [FromBody] ConsultationPatientDto dto, CancellationToken ct)
         {
             await _mediator.Send(new UpdateConsultationCommand(id, dto.Motif, dto.Conclusion), ct);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -95,12 +95,13 @@ namespace SmartMed.WebApi.Controllers.ConsultationPatient
         /// </summary>
         /// <param name="id">Id de la consultation.</param>
         [HttpDelete("{id}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id, CancellationToken ct)
         {
             await _mediator.Send(new DeleteConsultationCommand(id), ct);
-            return NoContent();
+            return Ok(new { success = true });
         }
     }
 }
+

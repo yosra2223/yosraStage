@@ -1,0 +1,318 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Rapport d'Audit Global - SmartMedIA</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid #bdc3c7; padding: 8px; text-align: left; }
+        th { background-color: #ecf0f1; }
+        .critique { color: #e74c3c; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>🏥 RAPPORT D'AUDIT GLOBAL - SmartMedIA</h1>
+    <p><strong>Date de l'audit</strong> : 23 Juin 2026<br>
+    <strong>Cible</strong> : Projet SmartMedIA (API Backend .NET 9.0)</p>
+
+    <h2>1. Résumé Exécutif</h2>
+    <p>L'audit du projet <strong>SmartMedIA</strong> révèle une base technique moderne et bien architecturée (Clean Architecture, CQRS) avec une intégration prometteuse des modèles IA (Gemini, Ollama). Toutefois, le projet souffre de <span class="critique">problèmes critiques majeurs</span> qui empêchent son fonctionnement :</p>
+    <ul>
+        <li><strong>Swagger est inopérant</strong> (le fichier <code>swagger.json</code> généré est totalement vide).</li>
+        <li><strong>Instabilité des APIs</strong> : La très grande majorité des appels API aboutit à des erreurs <code>400 Bad Request</code> ou <code>500 Internal Server Error</code>.</li>
+        <li><strong>Dette technique importante</strong> : 147 avertissements à la compilation et une vulnérabilité de sécurité élevée.</li>
+        <li><strong>Décalage avec le Backlog</strong> : Les User Stories actuelles (Facture, QR Code, Type Document) ne sont pas du tout entamées dans le code source.</li>
+        <li><strong>Mauvaise configuration</strong> : Les chemins d'accès vers les prompts IA sont codés en dur (en absolu) dans le fichier de configuration, ce qui fait planter l'application sur un autre poste.</li>
+    </ul>
+
+    <h2>2. Architecture du Projet</h2>
+    <p><strong>Technologies & Dépendances identifiées</strong> :</p>
+    <ul>
+        <li><strong>Framework</strong> : .NET 9.0 (ASP.NET Core Web API)</li>
+        <li><strong>Architecture</strong> : Clean Architecture divisée en 4 couches (WebApi, Application, Domain, Infrastructure).</li>
+        <li><strong>Bases de données</strong> : Entity Framework Core (SQL Server) avec 3 contextes (MedicalDb, IntelligenceDb, ChatDb).</li>
+        <li><strong>Patterns</strong> : CQRS (via MediatR), Validation (via FluentValidation).</li>
+        <li><strong>Authentification</strong> : ASP.NET Core Identity + JWT.</li>
+        <li><strong>Temps réel</strong> : SignalR (ChatHub).</li>
+    </ul>
+    <p><strong>Configurations (<code>appsettings.json</code>)</strong> :</p>
+    <ul>
+        <li><span class="critique">⚠️ CRITIQUE</span> : Le chemin vers les Prompts IA est absolu : <code>"Prompts": "C:\\Users\\mohamed.grira\\Desktop\\SmartMedIA BACK GIT\\SmartMedIA\\SmartMed.WebApi\\Prompts"</code>. Cela plantera inévitablement sur d'autres environnements (comme c'est le cas sur votre poste actuel).</li>
+        <li>Clés API Google Gemini présentes en clair (Risque de sécurité).</li>
+    </ul>
+
+    <h2>3. Analyse des API</h2>
+    <table>
+        <tr>
+            <th>Module</th>
+            <th>Contrôleur</th>
+            <th>Endpoint Exemple</th>
+            <th>Méthode</th>
+            <th>Visible Swagger</th>
+            <th>Fonctionnelle</th>
+            <th>Statut</th>
+        </tr>
+        <tr>
+            <td><strong>CabinetPlanning</strong></td>
+            <td>CabinetPlanningController</td>
+            <td>/api/CabinetPlanning/schedule-day</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td>❌ (400, 500)</td>
+            <td>Cassé</td>
+        </tr>
+        <tr>
+            <td><strong>Consultations</strong></td>
+            <td>ConsultationController</td>
+            <td>/api/consultations</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td>❌ (400, 404)</td>
+            <td>Cassé</td>
+        </tr>
+        <tr>
+            <td><strong>Notes</strong></td>
+            <td>NotesController</td>
+            <td>/api/Notes</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td><span class="warning">⚠️ (GET=200, POST=400)</span></td>
+            <td>Partiel</td>
+        </tr>
+        <tr>
+            <td><strong>Auth</strong></td>
+            <td>AuthController</td>
+            <td>/api/Auth/register</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td>❌ (500, 400)</td>
+            <td>Cassé</td>
+        </tr>
+        <tr>
+            <td><strong>Cabinet</strong></td>
+            <td>CabinetController</td>
+            <td>/api/cabinets</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td><span class="warning">⚠️ (GET=200, POST=400)</span></td>
+            <td>Partiel</td>
+        </tr>
+        <tr>
+            <td><strong>IA</strong></td>
+            <td>AIController</td>
+            <td>/api/AI/Response-ollama</td>
+            <td>GET</td>
+            <td>❌ Non</td>
+            <td>❌ (400)</td>
+            <td>Erreur</td>
+        </tr>
+        <tr>
+            <td><strong>Messages/Chat</strong></td>
+            <td>ChatController</td>
+            <td>/api/Chat/send</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td>❌ (500, 400)</td>
+            <td>Cassé</td>
+        </tr>
+        <tr>
+            <td><strong>Ordonnances</strong></td>
+            <td>OrdonnancesController</td>
+            <td>/api/Ordonnances</td>
+            <td>POST</td>
+            <td>❌ Non</td>
+            <td>❌ (500)</td>
+            <td>Cassé</td>
+        </tr>
+    </table>
+
+    <h2>4. Analyse Swagger</h2>
+    <p><strong>Statut : <span class="critique">🚨 CRITIQUE</span></strong></p>
+    <ul>
+        <li><strong>Swagger ne démarre pas correctement</strong> et le fichier de définition <code>swagger.json</code> est <strong>vide (0 octets)</strong>.</li>
+        <li>Un script de détection PowerShell n'a trouvé aucune API publique sans attributs HTTP, ce qui signifie que l'erreur provient probablement d'un conflit de routage (deux routes identiques) ou d'une mauvaise configuration de la génération de la documentation XML.</li>
+    </ul>
+
+    <h2>5. Analyse des Fonctionnalités IA</h2>
+    <table>
+        <tr>
+            <th>Fonction IA</th>
+            <th>Service</th>
+            <th>Modèle Utilisé</th>
+            <th>Endpoint Associé</th>
+            <th>Statut Réel</th>
+        </tr>
+        <tr>
+            <td>Moteur Central</td>
+            <td>SmartMedEngineService</td>
+            <td>gemini-2.5-flash / medic-ollama</td>
+            <td>/api/AI/gemini-net</td>
+            <td>❌ Erreur 400</td>
+        </tr>
+        <tr>
+            <td>Réponse Locale</td>
+            <td>Ollama</td>
+            <td>medic-ollama</td>
+            <td>/api/AI/Response-ollama</td>
+            <td>❌ Erreur 400</td>
+        </tr>
+        <tr>
+            <td>Sync DB IA</td>
+            <td>Custom</td>
+            <td>N/A</td>
+            <td>/api/AI/gemini-Sync-DB</td>
+            <td>❌ Erreur 400</td>
+        </tr>
+    </table>
+
+    <h2>6. Analyse des Prompts</h2>
+    <ul>
+        <li><strong>Fichiers identifiés</strong> : <code>Auto.json</code>, <code>CasTest01.json</code>, <code>Test.json</code>, <code>cas-temp.json</code>.</li>
+        <li><strong>Qualité des prompts</strong> : Très bonne.</li>
+        <li><strong>Problème</strong> : Les prompts ne peuvent pas être chargés à cause de l'erreur de chemin absolu dans <code>appsettings.json</code> (<code>DirectoryNotFoundException</code>).</li>
+    </ul>
+
+    <h2>7. Analyse du Backlog</h2>
+    <table>
+        <tr>
+            <th>User Story</th>
+            <th>Fonctionnalité</th>
+            <th>API</th>
+            <th>Implémentée</th>
+            <th>% Réal.</th>
+            <th>Commentaire</th>
+        </tr>
+        <tr>
+            <td><strong>#22</strong> Type document API</td>
+            <td>Type document</td>
+            <td>N/A</td>
+            <td>❌ Non</td>
+            <td>0%</td>
+            <td>Introuvable</td>
+        </tr>
+        <tr>
+            <td><strong>#23</strong> Document API_QR</td>
+            <td>QR Code</td>
+            <td>N/A</td>
+            <td>❌ Non</td>
+            <td>0%</td>
+            <td>Introuvable</td>
+        </tr>
+        <tr>
+            <td><strong>#35</strong> Consult. générale</td>
+            <td>Consultation</td>
+            <td>/api/consultations</td>
+            <td><span class="warning">⚠️ Partielle</span></td>
+            <td>20%</td>
+            <td>Renvoie 400/404</td>
+        </tr>
+        <tr>
+            <td><strong>#40</strong> Dispositifs config</td>
+            <td>Configurations</td>
+            <td>N/A</td>
+            <td>❌ Non</td>
+            <td>0%</td>
+            <td>Introuvable</td>
+        </tr>
+        <tr>
+            <td><strong>#19</strong> Infos cabinet</td>
+            <td>Cabinet</td>
+            <td>/api/cabinets</td>
+            <td><span class="warning">⚠️ Partielle</span></td>
+            <td>30%</td>
+            <td>Partiellement fonctionnelle</td>
+        </tr>
+        <tr>
+            <td><strong>#39</strong> API Facture</td>
+            <td>Facturation</td>
+            <td>N/A</td>
+            <td>❌ Non</td>
+            <td>0%</td>
+            <td>Aucun contrôleur Facture</td>
+        </tr>
+    </table>
+
+    <h2>8. Matrice de Traçabilité Backlog ↔ Code ↔ IA</h2>
+    <table>
+        <tr>
+            <th>User Story</th>
+            <th>Contrôleur</th>
+            <th>Service</th>
+            <th>Swagger</th>
+            <th>IA associée</th>
+            <th>Statut Global</th>
+        </tr>
+        <tr>
+            <td>#22 Type doc</td>
+            <td>❌ Absent</td>
+            <td>❌ Absent</td>
+            <td>❌</td>
+            <td>-</td>
+            <td>🔴 À démarrer</td>
+        </tr>
+        <tr>
+            <td>#39 Facture</td>
+            <td>❌ Absent</td>
+            <td>❌ Absent</td>
+            <td>❌</td>
+            <td>-</td>
+            <td>🔴 À démarrer</td>
+        </tr>
+        <tr>
+            <td>#35 Consult.</td>
+            <td>ConsultationController</td>
+            <td>ConsultationService</td>
+            <td>❌</td>
+            <td>⚠️ Désactivée</td>
+            <td>🟡 En développement</td>
+        </tr>
+        <tr>
+            <td>IA Diagnostic</td>
+            <td>AIController</td>
+            <td>SmartMedEngineService</td>
+            <td>❌</td>
+            <td>✅ Test.json</td>
+            <td>🔴 Bloqué (Erreur chemin)</td>
+        </tr>
+    </table>
+
+    <h2>9. Analyse des Erreurs et Risques Techniques</h2>
+    <ul>
+        <li><code>warning NU1903</code> : Le package <strong>AutoMapper 12.0.1</strong> présente une <span class="critique">vulnérabilité de gravité élevée connue</span>.</li>
+        <li>Omniprésence de l'erreur <code>CS8602: Déréférencement d'une éventuelle référence null</code> (ex: CabinetPlanningService.cs:619). C'est la cause racine de la majorité des <strong>NullReferenceException</strong> (Erreurs 500).</li>
+    </ul>
+
+    <h2>10. Test de Cohérence Générale</h2>
+    <ul>
+        <li><strong>API ↔ Swagger</strong> : <strong>INCOHÉRENCE MAJEURE</strong>. Swagger est vide.</li>
+        <li><strong>IA ↔ Prompt</strong> : <strong>INCOHÉRENCE</strong>. Fichiers présents, mais inaccessibles par le code à cause de configurations en dur.</li>
+        <li><strong>Backlog ↔ Code</strong> : <strong>INCOHÉRENCE</strong>. Les priorités (#39 Facture, #22 Type Doc) sont totalement absentes.</li>
+    </ul>
+
+    <h2>11. Rapport Final et Recommandations (Plan d'Action)</h2>
+    <h3><span class="critique">🔴 Priorité Haute (Immédiat)</span></h3>
+    <ol>
+        <li><strong>Ressusciter Swagger</strong> : Sans Swagger, le Front-End ne peut pas avancer. Enquêtez sur les options dans <code>AddSmartMedSwagger()</code> et corrigez les conflits de route.</li>
+        <li><strong>Corriger les chemins AI absolus</strong> : Dans <code>appsettings.json</code>, remplacez : <code>"Prompts": "C:\\Users\\mohamed.grira\\..."</code> par <code>"Prompts": "Prompts"</code>.</li>
+        <li><strong>Mettre à jour AutoMapper</strong>.</li>
+    </ol>
+
+    <h3><span class="warning">🟡 Priorité Moyenne</span></h3>
+    <ol>
+        <li><strong>Éliminer les Erreurs 500</strong> : Traitez les warnings CS8602 (références nulles).</li>
+        <li><strong>Aligner les retours API (Erreurs 400)</strong> : Les erreurs 400 proviennent souvent d'une mauvaise validation métier.</li>
+    </ol>
+
+    <h3>🟢 Priorité Basse</h3>
+    <ol>
+        <li><strong>Démarrer le Backlog</strong> : Créer les entités et contrôleurs pour Facture, Document API_QR et Type de document.</li>
+    </ol>
+
+    <p><strong>Estimation de l'avancement global du projet : 40%</strong></p>
+
+</body>
+</html>

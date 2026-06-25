@@ -1,4 +1,4 @@
-using MediatR;
+ï»¿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SmartMed.Application.Authentication.DTOs;
 using SmartMed.Application.Authentication.Queries;
@@ -19,9 +19,9 @@ namespace SmartMed.WebApi.Controllers.Profile
         }
 
         /// <summary>
-        /// Récupère le profil de l’utilisateur connecté.
+        /// RÃ©cupÃ¨re le profil de lâ€™utilisateur connectÃ©.
         /// </summary>
-        /// <returns>Données du profil</returns>
+        /// <returns>DonnÃ©es du profil</returns>
         [HttpGet("me")]
         [ProducesResponseType(typeof(GeneralUserDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -37,3 +37,4 @@ namespace SmartMed.WebApi.Controllers.Profile
         }
     }
 }
+

@@ -1,13 +1,13 @@
 ﻿{
    "CodeGenerationMode": 5,
-   "ContextClassName": "SmartMedDbContext",
+   "ContextClassName": "ChatDBContext",
    "ContextNamespace": null,
    "FilterSchemas": false,
    "IncludeConnectionString": false,
    "MinimumProductVersion": "2.6.1186",
    "ModelNamespace": null,
    "OutputContextPath": null,
-   "OutputPath": "tempbase",
+   "OutputPath": "ContextChat",
    "PreserveCasingWithRegex": true,
    "ProjectRootNamespace": "SmartMed.Infrastructure",
    "Schemas": null,
@@ -16,248 +16,56 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[Affectation_Allergy_Medicaments]",
+         "Name": "[chat].[ChatAuditTrail]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Allergy_Patient]",
+         "Name": "[chat].[ChatMessage]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Material_Consultation]",
+         "Name": "[chat].[ChatMessageArchive]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Medical_Informations_Patient]",
+         "Name": "[chat].[ChatNotification]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Medical_Informations_Traitment]",
+         "Name": "[chat].[Conversation]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Note_Consultation]",
+         "Name": "[chat].[MedecinBlockList]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Affectation_Note_Patient]",
-         "ObjectType": 0
+         "Name": "[chat].[spArchiveConversationMessages]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[Affectation_Note_User]",
-         "ObjectType": 0
+         "Name": "[chat].[spBlockMedecin]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[Affectation_Traitment_Consultation]",
-         "ObjectType": 0
+         "Name": "[chat].[spDeleteMessageByDest]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[App_Error]",
-         "ObjectType": 0
+         "Name": "[chat].[spDeleteMessageBySource]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[App_Settings]",
-         "ObjectType": 0
+         "Name": "[chat].[spMarkMessageRead]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[Config_Day]",
-         "ObjectType": 0
+         "Name": "[chat].[spSendMessage]",
+         "ObjectType": 1
       },
       {
-         "Name": "[dbo].[Config_DayOff]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[Config_Placeholder_Format]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[Config_Schedule]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[Config_Shift]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Allergy]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Blood_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Cabinet]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Cabinet_Document]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Consultation]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Currency]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Document_QR]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Document_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Facture]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Facture_Tranche]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Field_Key]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Field_Value_Patient]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Field_Value_Traitment]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Gender]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Material]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Medical_Informations]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Medicaments]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Message]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Message_Attachment]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Note]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Note_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Paiment_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Allergie]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Bilan]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Certificat]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Consultation]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Dentaire]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Document]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_ExamenPhysique]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Historique_Medecin]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_HistoriqueMedical]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Lettre_Medecin]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Ordonnance]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Ordonnance_Medicament]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Patient_Referral]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Period_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Rendez_Vous]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Speciality]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_State_Civil]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Traitment]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Traitment_Type]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Type_Medicament]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[General_Unit]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[ScheduleCalendar]",
-         "ObjectType": 0
+         "Name": "[chat].[spUnblockMedecin]",
+         "ObjectType": 1
       }
    ],
    "UiHint": null,

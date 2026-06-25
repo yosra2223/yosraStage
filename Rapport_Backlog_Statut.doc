@@ -1,0 +1,64 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset='utf-8'><title>Audit du Backlog API</title></head>
+<body style="font-family: Calibri, sans-serif;">
+
+<h1>Audit de l'implémentation des APIs (Product Backlog)</h1>
+<p>Ce document détaille le statut exact de l'implémentation pour chaque élément du backlog, basé sur l'audit du code source et des tests d'API.</p>
+
+<h2 style="color: #c00000;">1. Totalement absents (0% / Non implémentés)</h2>
+<p><i>Pour toutes ces tâches, absolument aucun fichier de contrôleur n'a été trouvé dans le code.</i></p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #f2f2f2;">
+        <th>Élément du Backlog</th>
+        <th>Fichier Utilisateur / API</th>
+        <th>Statut & Observation</th>
+    </tr>
+    <tr><td><b>API Historique Médical Patient</b> (#6)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Historique Patient Médecin</b> (#7)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Lettre Médecin Patient</b> (#8)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>Orientation des patients via API</b> (#11)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>Document patient API</b> (#12)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Patient Bilan</b> (#16)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Patient Allergie</b> (#17)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>Matériaux pour armoires API</b> (#18)</td><td>Introuvable</td><td><b>0%</b> - Aucune API liée aux armoires.</td></tr>
+    <tr><td><b>Armoire à médicaments API</b> (#20)</td><td>Introuvable</td><td><b>0%</b> - Aucune API liée aux armoires.</td></tr>
+    <tr><td><b>API Champs dynamiques</b> (#21)</td><td>Introuvable</td><td><b>0%</b> - Aucun système de dictionnaire codé.</td></tr>
+    <tr><td><b>Planification des armoires</b> (#25)</td><td>Introuvable</td><td><b>0%</b> - Aucune API liée aux armoires.</td></tr>
+    <tr><td><b>Type traitement armoire config</b> (#36)</td><td>Introuvable</td><td><b>0%</b> - Aucune API liée aux armoires.</td></tr>
+    <tr><td><b>Config Type d'armoire Médic.</b> (#37)</td><td>Introuvable</td><td><b>0%</b> - Aucune API liée aux armoires.</td></tr>
+    <tr><td><b>API Unité_Générale</b> (#38)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Allergies Générales</b> (#41)</td><td>Introuvable</td><td><b>0%</b> - Rien n'a été codé.</td></tr>
+    <tr><td><b>API Utilisateurs Connectés</b> (#47)</td><td>Introuvable</td><td><b>0%</b> - Aucune méthode codée retournant cela.</td></tr>
+</table>
+
+<br><br>
+
+<h2 style="color: #ed7d31;">2. Partiellement (Demi) implémentés</h2>
+<p><i>Ces APIs possèdent un fichier de contrôleur existant et sont visibles sur Swagger. Cependant, selon les tests, leur implémentation n'est pas robuste, les opérations CRUD (POST/PUT/DELETE) comportent des erreurs (400 ou 500).</i></p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #f2f2f2;">
+        <th>Élément du Backlog</th>
+        <th>Fichier Associé</th>
+        <th>Statut détaillé</th>
+    </tr>
+    <tr><td><b>Message API</b> (#3)</td><td>MessagesController.cs</td><td><b>Partiel</b> - Méthodes présentes, mais l'envoi retourne 400.</td></tr>
+    <tr><td><b>Note API</b> (#4)</td><td>NotesController.cs</td><td><b>Partiel</b> - CRUD codé, mais l'effacement donne une erreur 500.</td></tr>
+    <tr><td><b>API ExamenPhysique</b> (#5)</td><td>ExamenPhysiqueController.cs</td><td><b>Partiel</b> - Structure présente, impossible d'ajouter un examen (400).</td></tr>
+    <tr><td><b>Ordonnance API Patient</b> (#9)</td><td>OrdonnancesController.cs</td><td><b>Partiel (très instable)</b> - Crashe avec erreurs 500 sur tous les CRUD.</td></tr>
+    <tr><td><b>Médicament ordonnance API</b> (#10)</td><td>OrdonnanceMedicamentController.cs</td><td><b>Partiel</b> - Listage OK, ajout de médicament impossible (400).</td></tr>
+    <tr><td><b>API Patient Dentaire</b> (#13)</td><td>PatientDentaireController.cs</td><td><b>Partiel</b> - Code créé, POST et PUT bugués (400).</td></tr>
+    <tr><td><b>Consultation patient API</b> (#14)</td><td>ConsultationsPatientController.cs</td><td><b>Partiel</b> - Le contrôleur est créé, CRUD incomplet/cassé (400/404).</td></tr>
+    <tr><td><b>Certificat patient API</b> (#15)</td><td>PatientCertificatsController.cs</td><td><b>Partiel</b> - Requêtes plantent en erreur serveur interne (500).</td></tr>
+    <tr><td><b>API AI (Ollama) & Gemini</b> (#24)</td><td>AIController.cs</td><td><b>Très partiel (Bloqué)</b> - Les endpoints retourneront 400.</td></tr>
+    <tr><td><b>Cabinet API</b> (#26)</td><td>CabinetController.cs</td><td><b>Très partiel (30%)</b> - Crashe à la création des plannings.</td></tr>
+    <tr><td><b>Consultation API</b> (#27)</td><td>ConsultationsController.cs</td><td><b>Très partiel (20%)</b> - Méthodes inachevées (POST en 400).</td></tr>
+    <tr><td><b>Patients API</b> (#28)</td><td>PatientController.cs</td><td><b>Partiel</b> - L'ajout et les recherches via identifiants (400) ne fonctionnent pas.</td></tr>
+    <tr><td><b>API Rendez_Vous</b> (#29)</td><td>RendezVousController.cs</td><td><b>Partiel</b> - Créer un Rendez-Vous retourne une erreur 400.</td></tr>
+    <tr><td><b>Authentification / Inscription</b> (#30 & #31)</td><td>AuthController.cs</td><td><b>Partiel</b> - L'enregistrement de l'utilisateur plante systématiquement (500).</td></tr>
+    <tr><td><b>API Chat temps réel</b> (#49)</td><td>ChatController.cs</td><td><b>Partiel</b> - Bloquer et marquer comme lu entraînent des erreurs 500/400.</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SmartMed.Application.Metier.Consultations.Commands;
 using SmartMed.Application.Metier.Consultations.DTOs;
@@ -41,6 +41,10 @@ public class ConsultationsController : ControllerBase
         catch (ConsultationConflictException ex)
         {
             return Conflict(new { ex.ConsultationId, ex.Message });
+        }
+        catch (ConsultationNotFoundException ex)
+        {
+            return NotFound(new { ex.ConsultationId, ex.Message });
         }
     }
 
@@ -186,3 +190,4 @@ public class ConsultationsController : ControllerBase
         return Ok(result);
     }
 }
+

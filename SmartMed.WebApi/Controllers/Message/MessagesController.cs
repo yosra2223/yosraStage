@@ -82,7 +82,7 @@ namespace SmartMed.WebApi.Controllers.Message
         {
             var success = await _mediator.Send(new MarkMessageAsReadCommand(id));
             if (!success) return NotFound();
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace SmartMed.WebApi.Controllers.Message
         {
             var success = await _mediator.Send(new DeleteAttachmentCommand(id, attachmentId));
             if (!success) return NotFound();
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -121,7 +121,8 @@ namespace SmartMed.WebApi.Controllers.Message
         {
             var success = await _mediator.Send(new DeleteMessageCommand(id));
             if (!success) return NotFound();
-            return NoContent();
+            return Ok(new { success = true });
         }
     }
 }
+

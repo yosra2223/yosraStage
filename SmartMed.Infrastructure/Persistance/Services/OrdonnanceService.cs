@@ -115,6 +115,13 @@ namespace SmartMed.Infrastructure.Persistance.Services
             if (entity == null)
                 throw new OrdonnanceNotFoundException(id);
 
+            // Fetch and remove related medicaments first
+            var medicaments = _context.GeneralPatientOrdonnanceMedicaments.Where(m => m.IdOrdonnance == id);
+            if (medicaments.Any())
+            {
+                _context.GeneralPatientOrdonnanceMedicaments.RemoveRange(medicaments);
+            }
+
             // Ici tu peux choisir : suppression physique ou archivage
             _context.GeneralPatientOrdonnances.Remove(entity);
             await _context.SaveChangesAsync(ct);
@@ -126,7 +133,7 @@ namespace SmartMed.Infrastructure.Persistance.Services
         {
             return new OrdonnanceDto
             {
-                //Id = entity.Id,
+                Id = entity.Id,
                 IdPatient = entity.IdPatient,
                 IdMedecin = entity.IdMedecin,
                 IdConsultation = entity.IdConsultation,

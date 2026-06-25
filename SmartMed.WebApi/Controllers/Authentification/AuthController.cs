@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+ï»¿using Microsoft.AspNetCore.Mvc;
 using SmartMed.Application.Authentication.DTOs;
 using SmartMed.Application.Authentication.Register;
 using SmartMed.Application.Authentication.Login;
@@ -19,10 +19,10 @@ namespace SmartMed.WebApi.Controllers.Authentification
         }
 
         /// <summary>
-        /// Inscription d’un nouvel utilisateur.
+        /// Inscription dâ€™un nouvel utilisateur.
         /// </summary>
-        /// <param name="dto">Données d’inscription</param>
-        /// <returns>Identifiant de l’utilisateur créé</returns>
+        /// <param name="dto">DonnÃ©es dâ€™inscription</param>
+        /// <returns>Identifiant de lâ€™utilisateur crÃ©Ã©</returns>
         [HttpPost("register")]
         [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -48,7 +48,7 @@ namespace SmartMed.WebApi.Controllers.Authentification
         }
 
         /// <summary>
-        /// Connexion d’un utilisateur existant.
+        /// Connexion dâ€™un utilisateur existant.
         /// </summary>
         /// <param name="dto">Email et mot de passe</param>
         /// <returns>Token JWT et informations utilisateur</returns>
@@ -56,7 +56,7 @@ namespace SmartMed.WebApi.Controllers.Authentification
         [ProducesResponseType(typeof(LoginResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> Login([/*FromBody*/FromForm] LoginDto dto)
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -68,3 +68,4 @@ namespace SmartMed.WebApi.Controllers.Authentification
 
     }
 }
+

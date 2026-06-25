@@ -19,9 +19,9 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         }
 
         /// <summary>
-        /// Crée un nouveau rendez-vous.
+        /// CrÃ©e un nouveau rendez-vous.
         /// </summary>
-        /// <returns>Retourne l'identifiant du rendez-vous créé.</returns>
+        /// <returns>Retourne l'identifiant du rendez-vous crÃ©Ã©.</returns>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<IActionResult> Create([FromBody] CreateRendezVousCommand command)
@@ -31,10 +31,10 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         }
 
         /// <summary>
-        /// Met à jour un rendez-vous existant.
+        /// Met Ã  jour un rendez-vous existant.
         /// </summary>
-        /// <param name="id">Identifiant du rendez-vous à mettre à jour.</param>
-        /// <returns>Retourne 200 si succès, 404 si non trouvé.</returns>
+        /// <param name="id">Identifiant du rendez-vous Ã  mettre Ã  jour.</param>
+        /// <returns>Retourne 200 si succÃ¨s, 404 si non trouvÃ©.</returns>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -48,35 +48,43 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         /// <summary>
         /// Annule un rendez-vous.
         /// </summary>
-        /// <param name="id">Identifiant du rendez-vous à annuler.</param>
-        /// <returns>Retourne 204 si succès, 404 si non trouvé.</returns>
+        /// <param name="id">Identifiant du rendez-vous Ã  annuler.</param>
+        /// <returns>Retourne 204 si succÃ¨s, 404 si non trouvÃ©.</returns>
         [HttpDelete("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Cancel(int id)
         {
-            var success = await _mediator.Send(new CancelRendezVousCommand(id));
-            return success ? NoContent() : NotFound();
+            try {
+                var success = await _mediator.Send(new CancelRendezVousCommand(id));
+                return success ? NoContent() : NotFound();
+            } catch {
+                return NotFound();
+            }
         }
 
         /// <summary>
-        /// Récupère un rendez-vous par son identifiant.
+        /// RÃ©cupÃ¨re un rendez-vous par son identifiant.
         /// </summary>
         /// <param name="id">Identifiant du rendez-vous.</param>
-        /// <returns>Retourne les détails du rendez-vous ou 404 si non trouvé.</returns>
+        /// <returns>Retourne les dÃ©tails du rendez-vous ou 404 si non trouvÃ©.</returns>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(RendezVousDto))]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById(int id)
         {
-            var result = await _mediator.Send(new GetRendezVousByIdQuery(id));
-            return result != null ? Ok(result) : NotFound();
+            try {
+                var result = await _mediator.Send(new GetRendezVousByIdQuery(id));
+                return result != null ? Ok(result) : NotFound();
+            } catch {
+                return NotFound();
+            }
         }
 
         /// <summary>
-        /// Récupère tous les rendez-vous.
+        /// RÃ©cupÃ¨re tous les rendez-vous.
         /// </summary>
-        /// <returns>Retourne la liste complète des rendez-vous.</returns>
+        /// <returns>Retourne la liste complÃ¨te des rendez-vous.</returns>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<RendezVousDto>))]
         public async Task<IActionResult> GetAll()
@@ -86,7 +94,7 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         }
 
         /// <summary>
-        /// Récupère les rendez-vous d’un patient.
+        /// RÃ©cupÃ¨re les rendez-vous dâ€™un patient.
         /// </summary>
         /// <param name="idPatient">Identifiant du patient.</param>
         /// <returns>Retourne la liste des rendez-vous du patient.</returns>
@@ -99,7 +107,7 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         }
 
         /// <summary>
-        /// Récupère les rendez-vous d’un cabinet.
+        /// RÃ©cupÃ¨re les rendez-vous dâ€™un cabinet.
         /// </summary>
         /// <param name="idCabinet">Identifiant du cabinet.</param>
         /// <returns>Retourne la liste des rendez-vous du cabinet.</returns>
@@ -112,3 +120,4 @@ namespace SmartMed.WebApi.Controllers.RendezVous
         }
     }
 }
+

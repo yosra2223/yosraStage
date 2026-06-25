@@ -107,3 +107,4 @@ namespace SmartMed.WebApi.Controllers.ExamenPhysique
         }
     }
 }
+

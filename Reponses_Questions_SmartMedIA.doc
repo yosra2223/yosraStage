@@ -1,0 +1,38 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Réponses aux Questions d'Audit - SmartMedIA</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        .critique { color: #e74c3c; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Réponses aux Questions d'Audit - SmartMedIA</h1>
+    <p><strong>Date</strong> : 23 Juin 2026<br>
+    <strong>Projet</strong> : SmartMedIA</p>
+
+    <h2>1. Quelles IA et APIs dans Swagger ne marchent pas ?</h2>
+    <p>Actuellement, <span class="critique">AUCUNE</span> API ni fonctionnalité IA ne fonctionne depuis Swagger. L'interface Swagger entière est inopérante et vide parce que la génération du fichier de documentation (le <code>swagger.json</code>) échoue complètement et retourne un fichier de 0 octet.</p>
+
+    <h2>2. Est-ce que toutes les IA et APIs du code sont visibles sur Swagger ?</h2>
+    <p><span class="critique">NON, aucune n'est visible.</span></p>
+    <p>Bien que toutes les APIs (Consultations, Planning, Authentification, etc.) et les services IA (AIController, Gemini, Ollama) existent réellement et sont implémentés dans le code source de l'application, l'interface Swagger est incapable de les afficher. Le lien entre le code et l'affichage Swagger est actuellement cassé.</p>
+
+    <h2>3. Est-ce que tout le backlog est implémenté dans le code ?</h2>
+    <p><span class="critique">NON.</span> Il y a un très grand écart entre le backlog et le code actuel.</p>
+    <p>Plusieurs fonctionnalités majeures prévues dans le backlog ne sont <strong>pas du tout implémentées</strong> dans le code (0% d'avancement, aucun contrôleur ni service associé n'a été créé). Par exemple :</p>
+    <ul>
+        <li><strong>La Facturation</strong> (User Story #39) : Absente du code.</li>
+        <li><strong>Le Type de document</strong> (User Story #22) : Absent du code.</li>
+        <li><strong>Le Document API_QR</strong> (User Story #23) : Absent du code.</li>
+        <li><strong>Configurations des dispositifs</strong> (User Story #40) : Absente du code.</li>
+    </ul>
+    <p>Seules certaines fonctionnalités (comme les Consultations et les Cabinets) ont commencé à être codées, mais elles sont encore incomplètes ou instables.</p>
+
+</body>
+</html>

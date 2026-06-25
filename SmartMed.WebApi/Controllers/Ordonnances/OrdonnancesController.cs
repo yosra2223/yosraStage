@@ -102,7 +102,7 @@ namespace SmartMed.WebApi.Controllers.Ordonnances
         public async Task<IActionResult> Update(int id, [FromBody] OrdonnanceDto dto, CancellationToken ct)
         {
             await _mediator.Send(new UpdateOrdonnanceCommand(id, dto), ct);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
         /// <summary>
@@ -118,7 +118,8 @@ namespace SmartMed.WebApi.Controllers.Ordonnances
         public async Task<IActionResult> Delete(int id, CancellationToken ct)
         {
             await _mediator.Send(new DeleteOrdonnanceCommand(id), ct);
-            return NoContent();
+            return Ok(new { success = true });
         }
     }
 }
+

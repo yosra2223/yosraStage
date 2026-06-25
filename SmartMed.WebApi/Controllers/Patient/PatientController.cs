@@ -79,7 +79,7 @@ namespace SmartMed.WebApi.Controllers.Patient
         /// Met à jour un patient existant.
         /// </summary>
         [HttpPut("{id}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdatePatient(int id, [FromBody] UpdatePatientCommand command)
         {
@@ -87,7 +87,7 @@ namespace SmartMed.WebApi.Controllers.Patient
                 return BadRequest("L'ID dans l'URL ne correspond pas à l'ID du corps.");
 
             var success = await _mediator.Send(command);
-            return NoContent();
+            return Ok(new { success = true });
         }
 
 
@@ -95,7 +95,7 @@ namespace SmartMed.WebApi.Controllers.Patient
         /// Supprime un patient.
         /// </summary>
         [HttpDelete("{id}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeletePatient(int id)
         {
@@ -107,7 +107,7 @@ namespace SmartMed.WebApi.Controllers.Patient
         /// Désactive un patient (Enabled = false).
         /// </summary>
         [HttpPut("{id}/disable")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DisablePatient(int id)
         {
@@ -119,7 +119,7 @@ namespace SmartMed.WebApi.Controllers.Patient
         /// Affecte un cabinet à un patient (Affecter le patient pour un autre Medcin).
         /// </summary>
         [HttpPut("{id}/cabinet/{cabinetId}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AssignCabinet(int id, int cabinetId)
         {
@@ -148,3 +148,4 @@ namespace SmartMed.WebApi.Controllers.Patient
 
     }
 }
+
