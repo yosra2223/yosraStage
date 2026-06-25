@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "l4 l5",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: l4 l5\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "Diagnostic: Hernie discale L4-L5",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:19:22.862892Z"
+}

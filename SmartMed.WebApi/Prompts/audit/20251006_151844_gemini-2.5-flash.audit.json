@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "hernie discale traitement",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: hernie discale traitement\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "Hernie discale",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:18:44.1901267Z"
+}

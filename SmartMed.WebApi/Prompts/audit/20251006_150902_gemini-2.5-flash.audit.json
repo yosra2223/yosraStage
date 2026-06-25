@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "cc",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: cc\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "Diagnostic: Insuffisance des informations pour un diagnostic pr\u00E9cis. Veuillez fournir plus de d\u00E9tails sur la nature des sympt\u00F4mes \u0027cc\u0027.",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:09:02.9781305Z"
+}

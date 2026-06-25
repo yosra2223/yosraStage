@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "fatigue, fi\u00E8vre",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: fatigue, fi\u00E8vre\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "En tant que mod\u00E8le linguistique, \u0022gemini-2.5-flash\u0022 n\u0027est pas un organisme biologique et ne peut pas ressentir de fatigue ou de fi\u00E8vre. Il n\u0027y a donc pas de diagnostic m\u00E9dical applicable.",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-05T20:07:16.9590269Z"
+}
