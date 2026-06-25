@@ -1,0 +1,6 @@
+@SmartMed.WebApi_HostAddress = http://localhost:5051
+
+GET {{SmartMed.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "malade de tete traitement",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: malade de tete traitement\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "\u0060\u0060\u0060json\n{\n\u0022engine\u0022: \u0022Gemini\u0022,\n\u0022model\u0022: \u0022gemini-2.5-flash\u0022,\n\u0022system\u0022: null,\n\u0022messages\u0022: [\n{\n\u0022role\u0022: \u0022system\u0022,\n\u0022content\u0022: null\n},\n{\n\u0022role\u0022: \u0022user\u0022,\n\u0022content\u0022: \u0022Nom: gemini-2.5-flash\\nSympt\\u00F4mes: malade de tete traitement\\nDiagnostic:\u0022\n},\n{\n\u0022role\u0022: \u0022assistant\u0022,\n\u0022content\u0022: \u0022Nom: gemini-2.5-flash\\nSympt\\u00F4mes: malade de tete traitement\\nDiagnostic: Maux de t\\u00eate (C\\u00e9phal\\u00e9e)\u0022\n}\n]\n}\n\u0060\u0060\u0060",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:20:14.2651616Z"
+}

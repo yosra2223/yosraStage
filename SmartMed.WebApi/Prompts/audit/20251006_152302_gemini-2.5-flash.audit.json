@@ -1,0 +1,22 @@
+﻿{
+  "Nom": "gemini-2.5-flash",
+  "Symptomes": "l4 l5",
+  "Prompt": {
+    "engine": "Gemini",
+    "model": "gemini-2.5-flash",
+    "system": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Nom: gemini-2.5-flash\nSympt\u00F4mes: l4 l5\nDiagnostic:"
+      }
+    ]
+  },
+  "ReponseIA": "R\u00E9ponse IA structur\u00E9e pour : {\u0022engine\u0022:\u0022Gemini\u0022,\u0022model\u0022:\u0022gemini-2.5-flash\u0022,\u0022system\u0022:null,\u0022messages\u0022:[{\u0022role\u0022:\u0022system\u0022,\u0022content\u0022:null},{\u0022role\u0022:\u0022user\u0022,\u0022content\u0022:\u0022Nom: gemini-2.5-flash\\nSympt\\u00F4mes: l4 l5\\nDiagnostic:\u0022}]}",
+  "Engine": "Unknown",
+  "Timestamp": "2025-10-06T15:23:02.7840629Z"
+}
