@@ -13,7 +13,15 @@ public partial class GeneralMedicalInformation
 
     public int? IdCabinet { get; set; }
 
-    public virtual ICollection<AffectationMedicalInformationsPatient> AffectationMedicalInformationsPatients { get; set; } = new List<AffectationMedicalInformationsPatient>();
+
+        // Colonnes pour l’archivage et la traçabilité
+        public bool IsArchived { get; set; } = false;
+        public DateTime? ArchivedAtUtc { get; set; }
+    
+
+
+
+public virtual ICollection<AffectationMedicalInformationsPatient> AffectationMedicalInformationsPatients { get; set; } = new List<AffectationMedicalInformationsPatient>();
 
     public virtual ICollection<AffectationMedicalInformationsTraitment> AffectationMedicalInformationsTraitments { get; set; } = new List<AffectationMedicalInformationsTraitment>();
 

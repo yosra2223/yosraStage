@@ -30,6 +30,11 @@ public partial class GeneralPatientBilan
     public string NumTelLaboratoire { get; set; }
 
     public int Id { get; set; }
+    // ✅ Ajoute ces champs pour l’archivage
+    public bool IsArchived { get; set; }
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? UpdatedAtUtc { get; set; }
+    public DateTime? ArchivedAtUtc { get; set; }
 
     public virtual GeneralPatientConsultation IdConsultationNavigation { get; set; }
 

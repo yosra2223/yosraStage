@@ -31,9 +31,6 @@
     <ProjectReference Include="..\SmartMed.Application\SmartMed.Application.csproj" />
     <ProjectReference Include="..\SmartMed.Domain\SmartMed.Domain.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ContextChat\" />
-  </ItemGroup>
   <PropertyGroup>
     <SsdtUnitTestVersion>3.1</SsdtUnitTestVersion>
   </PropertyGroup>

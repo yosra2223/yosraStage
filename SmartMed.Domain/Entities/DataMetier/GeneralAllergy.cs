@@ -12,6 +12,12 @@ public partial class GeneralAllergy
     public string Allergy { get; set; }
 
     public string Description { get; set; }
+    // ✅ Ajout des nouvelles propriétés
+    public string Id_User_Created { get; set; } 
+    public DateTime CreatedAt { get; set; }
+    // Archivage (soft delete)
+     public bool IsArchived { get; set; } = false;
+     public DateTime? ArchivedAt { get; set; }
 
     public virtual ICollection<AffectationAllergyMedicament> AffectationAllergyMedicaments { get; set; } = new List<AffectationAllergyMedicament>();
 

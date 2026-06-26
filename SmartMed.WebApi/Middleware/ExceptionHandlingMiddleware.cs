@@ -2,36 +2,33 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using SmartMed.Application.Authentication.Register;
 using SmartMed.Application.Common.Exceptions;
+using SmartMed.Application.Metier.Allergies.Exceptions;
 using SmartMed.Application.Metier.CabinetPlanning.Exceptions;
 using SmartMed.Application.Metier.Cabinets.Exceptions;
-using SmartMedIA.Application.Metier.Chat.Exceptions;
-using SmartMed.Application.Metier.ConfigCabinetTraitmentType.Exceptions;
-using SmartMed.Application.Metier.ConfigCabinetTypesMedicaments.Exceptions;
 using SmartMed.Application.Metier.Consultations.Exceptions;
 using SmartMed.Application.Metier.ExamenPhysique.Exceptions;
-using SmartMed.Application.Metier.GeneralPatientReferral.Exceptions;
-using SmartMed.Application.Metier.GeneralUnit.Exceptions;
-using SmartMed.Application.Metier.HistoriqueMedical.Exceptions;
-using SmartMed.Application.Metier.LettreMedecin.Exceptions;
+using SmartMed.Application.Metier.MedicalInformation.Exceptions;
+using SmartMed.Application.Metier.Medicaments.Exceptions;
 using SmartMed.Application.Metier.Message.Exceptions;
 using SmartMed.Application.Metier.Note.Exceptions;
-using SmartMed.Application.Metier.OrdonnanceMedicament.Exceptions;
-using SmartMed.Application.Metier.PatientCertificat.Exceptions;
-using SmartMed.Application.Metier.PatientDentaire.Exceptions;
-using SmartMed.Application.Metier.PatientDocument.Exceptions;
-using SmartMed.Application.Metier.PatientHistoriqueMedecin.Exceptions;
+using SmartMed.Application.Metier.PatientAllergie.Exceptions;
+using SmartMed.Application.Metier.PatientBilan.Exceptions;
 using SmartMed.Application.Metier.Patients.Exceptions;
 using SmartMed.Domain.Entities.DataMetier;
 using SmartMed.Infrastructure.Persistance.Services;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Text.Json;
+using AllergieNotFoundException = SmartMed.Application.Metier.PatientAllergie.Exceptions.PatientAllergieException;
 using CabinetNotFoundException = SmartMed.Application.Metier.Cabinets.Exceptions.CabinetNotFoundException;
+using CommonNotFoundException = SmartMed.Application.Common.Exceptions.NotFoundException;
+using DotNetValidationException = System.ComponentModel.DataAnnotations.ValidationException;
+
 
 namespace SmartMed.WebApi.Middleware
 {
     /// <summary>
-    /// Middleware global pour intercepter, formater et journaliser les exceptions métier.
+    /// Middleware global pour intercepter, formater et journaliser les exceptions m�tier.
     /// </summary>
     public class ExceptionHandlingMiddleware
     {
@@ -52,11 +49,10 @@ namespace SmartMed.WebApi.Middleware
             {
                 await _next(context);
             }
-            // ─── Cabinet Planning ─────────────────────────────────────────
             catch (DayAlreadyClosedException ex)
             {
-                _logger.LogWarning(ex, "Jour déjà fermé : {Date}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Jour déjà fermé", new
+                _logger.LogWarning(ex, "Jour d�j� ferm� : {Date}", ex.Message);
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Jour d�j� ferm�", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
@@ -64,8 +60,8 @@ namespace SmartMed.WebApi.Middleware
             }
             catch (DayAlreadyInstantiatedException ex)
             {
-                _logger.LogWarning(ex, "Jour déjà instancié : {Date}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Jour déjà instancié", new
+                _logger.LogWarning(ex, "Jour d�j� instanci� : {Date}", ex.Message);
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Jour d�j� instanci�", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
@@ -91,8 +87,8 @@ namespace SmartMed.WebApi.Middleware
             }
             catch (InvalidPeriodException ex)
             {
-                _logger.LogWarning(ex, "Période invalide.");
-                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Période invalide", new
+                _logger.LogWarning(ex, "P�riode invalide.");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "P�riode invalide", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
@@ -107,7 +103,6 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Patient ──────────────────────────────────────────────────
             catch (PatientNotFoundException ex)
             {
                 _logger.LogWarning(ex, "Patient introuvable : {Patient}", ex.PatientId);
@@ -118,7 +113,6 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Cabinet ──────────────────────────────────────────────────
             catch (CabinetNotFoundException ex)
             {
                 _logger.LogWarning(ex, "Cabinet introuvable : {Cabinet}", ex.CabinetId);
@@ -129,200 +123,53 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Historique médical ───────────────────────────────────────
-            catch (HistoriqueException ex)
+            catch (CommonNotFoundException ex)
             {
-                _logger.LogWarning(ex, "Historique médical introuvable : {Message}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Historique médical introuvable", new
+                _logger.LogWarning(ex, "Ressource non trouv�e.");
+                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Ressource non trouv�e", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (HistoriqueNotFoundException ex)
+           
+            catch (BusinessException ex)
             {
-                _logger.LogWarning(ex, "Historique médical introuvable : {Message}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Historique médical introuvable", new
+                _logger.LogWarning(ex, "Violation m�tier.");
+                await LogAndRespond(context, ex, HttpStatusCode.Forbidden, "Violation m�tier", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── GeneralUnit ─────────────────────────────────────────────
-            catch (UnitException ex)
+            catch (InvalidCredentialException ex)
             {
-                _logger.LogWarning(ex, "Erreur GeneralUnit détectée : {ErrorCode}", ex.ErrorCode);
-                await LogAndRespond(context, ex,
-                    ex.ErrorCode == UnitErrorCode.UnitNotFound ? HttpStatusCode.NotFound : HttpStatusCode.BadRequest,
-                    "Erreur GeneralUnit",
-                    new
-                    {
-                        message = ex.Message,
-                        errorCode = ex.ErrorCode.ToString(),
-                        traceId = context.TraceIdentifier
-                    });
-            }
-            // ─── Referral ─────────────────────────────────────────────────
-            catch (ReferralException ex)
-            {
-                _logger.LogWarning(ex, "Erreur Referral : {ErrorCode}", ex.ErrorCode);
-
-                var referralStatus = ex.ErrorCode switch
-                {
-                    ReferralErrorCode.ReferralNotFound => HttpStatusCode.NotFound,
-                    ReferralErrorCode.PatientNotFound => HttpStatusCode.NotFound,
-                    ReferralErrorCode.MedecinSourceNotFound => HttpStatusCode.NotFound,
-                    ReferralErrorCode.MedecinCibleNotFound => HttpStatusCode.NotFound,
-                    ReferralErrorCode.ValidationError => HttpStatusCode.BadRequest,
-                    _ => HttpStatusCode.InternalServerError
-                };
-
-                await LogAndRespond(context, ex, referralStatus, "Erreur sur le module Patient Referral", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── TypeMedicament ───────────────────────────────────────────
-            catch (TypeMedicamentException ex)
-            {
-                _logger.LogWarning(ex, "Type Médicament introuvable : {Message}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Type Médicament introuvable", new
+                _logger.LogWarning(ex, "Identifiants invalides.");
+                await LogAndRespond(context, ex, HttpStatusCode.Unauthorized, "Identifiants invalides", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── TraitmentType ────────────────────────────────────────────
-            catch (TraitmentTypeException ex)
+            catch (DotNetValidationException ex)
             {
-                _logger.LogWarning(ex, "Type de Traitement introuvable : {Message}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Type de Traitement introuvable", new
+                _logger.LogWarning(ex, "Erreur de validation.");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Erreur de validation", new
                 {
                     message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (RegistrationException ex)
+            {
+                _logger.LogWarning(ex, "Erreur d�enregistrement : {Message} (Code: {Code})", ex.Message, ex.ErrorCode);
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Erreur d�enregistrement", new
+                {
                     errorCode = ex.ErrorCode,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── LettreMedecin ────────────────────────────────────────────
-            catch (LettreMedecinException ex)
-            {
-                _logger.LogWarning(ex, "Erreur LettreMedecin : {ErrorCode}", ex.ErrorCode);
-
-                var lettreStatus = ex.ErrorCode switch
-                {
-                    LettreMedecinErrorCode.LettreNotFound => HttpStatusCode.NotFound,
-                    LettreMedecinErrorCode.PatientNotFound => HttpStatusCode.NotFound,
-                    LettreMedecinErrorCode.MedecinSourceNotFound => HttpStatusCode.NotFound,
-                    LettreMedecinErrorCode.MedecinDestinataireNotFound => HttpStatusCode.NotFound,
-                    LettreMedecinErrorCode.MedecinIdentique => HttpStatusCode.BadRequest,
-                    LettreMedecinErrorCode.LettreAlreadyArchived => HttpStatusCode.Conflict,
-                    LettreMedecinErrorCode.LettreNotPortable => HttpStatusCode.BadRequest,
-                    LettreMedecinErrorCode.DocumentMissing => HttpStatusCode.NotFound,
-                    LettreMedecinErrorCode.DocumentInvalidPath => HttpStatusCode.BadRequest,
-                    LettreMedecinErrorCode.DocumentTooLarge => HttpStatusCode.BadRequest,
-                    LettreMedecinErrorCode.ValidationError => HttpStatusCode.BadRequest,
-                    LettreMedecinErrorCode.UnauthorizedAccess => HttpStatusCode.Forbidden,
-                    LettreMedecinErrorCode.DatabaseError => HttpStatusCode.InternalServerError,
-                    _ => HttpStatusCode.InternalServerError
-                };
-
-                await LogAndRespond(context, ex, lettreStatus, "Erreur sur le module LettreMedecin", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── PatientDocument ──────────────────────────────────────────
-            catch (PatientDocumentNotFoundException ex)
-            {
-                _logger.LogWarning(ex, "Document patient introuvable : {Message}", ex.Message);
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Document patient introuvable", new
-                {
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── PatientCertificat (SmartMedIA) ───────────────────────────
-            catch (PatientCertificatException ex)
-            {
-                _logger.LogWarning(ex, "Erreur PatientCertificat : {ErrorCode}", ex.ErrorCode);
-
-                var certStatus = ex.ErrorCode switch
-                {
-                    PatientCertificatErrorCode.NotFound => HttpStatusCode.NotFound,
-                    PatientCertificatErrorCode.ValidationError => HttpStatusCode.BadRequest,
-                    PatientCertificatErrorCode.DatabaseError => HttpStatusCode.InternalServerError,
-                    PatientCertificatErrorCode.Unauthorized => HttpStatusCode.Forbidden,
-                    _ => HttpStatusCode.InternalServerError
-                };
-
-                await LogAndRespond(context, ex, certStatus, "Erreur sur le module PatientCertificat", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── PatientDentaire (SmartMedIA) ─────────────────────────────
-            catch (PatientDentaireException ex)
-            {
-                _logger.LogWarning(ex, "Erreur PatientDentaire : {ErrorCode}", ex.ErrorCode);
-
-                var dentStatus = ex.ErrorCode switch
-                {
-                    PatientDentaireErrorCode.NotFound => HttpStatusCode.NotFound,
-                    PatientDentaireErrorCode.ValidationError => HttpStatusCode.BadRequest,
-                    PatientDentaireErrorCode.DatabaseError => HttpStatusCode.InternalServerError,
-                    PatientDentaireErrorCode.Unauthorized => HttpStatusCode.Forbidden,
-                    PatientDentaireErrorCode.Archived => HttpStatusCode.Conflict,
-                    _ => HttpStatusCode.InternalServerError
-                };
-
-                await LogAndRespond(context, ex, dentStatus, "Erreur sur le module PatientDentaire", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── OrdonnanceMedicament (SmartMedIA) ────────────────────────
-            catch (MedicamentException ex)
-            {
-                _logger.LogWarning(ex, "Erreur OrdonnanceMédicament : {ErrorCode}", ex.ErrorCode);
-                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Erreur Médicament Ordonnance", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── Chat (SmartMedIA) ────────────────────────────────────────
-            catch (ChatException ex)
-            {
-                _logger.LogWarning(ex, "Erreur Chat : {ErrorCode}", ex.ErrorCode);
-
-                var chatStatus = ex.ErrorCode switch
-                {
-                    ChatErrorCode.ConversationNotFound => HttpStatusCode.NotFound,
-                    ChatErrorCode.MessageNotFound => HttpStatusCode.NotFound,
-                    ChatErrorCode.ChatBlocked => HttpStatusCode.Forbidden,
-                    ChatErrorCode.UnauthorizedAction => HttpStatusCode.Forbidden,
-                    ChatErrorCode.ValidationFailed => HttpStatusCode.BadRequest,
-                    ChatErrorCode.DatabaseError => HttpStatusCode.InternalServerError,
-                    _ => HttpStatusCode.InternalServerError
-                };
-
-                await LogAndRespond(context, ex, chatStatus, "Erreur sur le module Chat", new
-                {
-                    errorCode = ex.ErrorCode.ToString(),
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── Consultation ─────────────────────────────────────────────
             catch (ConsultationNotFoundException ex)
             {
                 _logger.LogWarning(ex, "Consultation introuvable : {Id}", ex.ConsultationId);
@@ -343,17 +190,15 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── ExamenPhysique ───────────────────────────────────────────
-            catch (ExamenPhysiqueNotFoundException ex)
+            catch (UnauthorizedAccessException ex)
             {
-                _logger.LogWarning(ex, "Examen physique introuvable.");
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Examen physique introuvable", new
+                _logger.LogWarning(ex, "Acc�s non autoris�.");
+                await LogAndRespond(context, ex, HttpStatusCode.Forbidden, "Acc�s non autoris�", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Note ─────────────────────────────────────────────────────
             catch (NoteNotFoundException ex)
             {
                 _logger.LogWarning(ex, "Note introuvable : {Id}", ex.Message);
@@ -363,12 +208,66 @@ namespace SmartMed.WebApi.Middleware
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Message ──────────────────────────────────────────────────
+           
+            catch (NoteAlreadyExistsException ex)
+            {
+                _logger.LogWarning(ex, "Note d�j� existante.");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Note d�j� existante", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (InvalidNoteUpdateException ex)
+            {
+                _logger.LogWarning(ex, "Mise � jour invalide.");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Mise � jour invalide", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (NoteDeletionException ex)
+            {
+                _logger.LogWarning(ex, "Suppression impossible.");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Suppression impossible", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (InvalidExamenPhysiqueUpdateException ex)
+            {
+                _logger.LogWarning(ex, "Mise � jour invalide (ExamenPhysique).");
+                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Mise � jour invalide", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (ExamenPhysiqueDeletionException ex)
+            {
+                _logger.LogWarning(ex, "Suppression impossible (ExamenPhysique).");
+                await LogAndRespond(context, ex, HttpStatusCode.Conflict, "Suppression impossible", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (ExamenPhysiqueNotFoundException ex)
+            {
+                _logger.LogWarning(ex, "Examen physique introuvable.");
+                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Examen physique introuvable", new
+                {
+                    message = ex.Message,
+                    traceId = context.TraceIdentifier
+                });
+            }
             catch (MessageException ex)
             {
                 _logger.LogWarning(ex, "Erreur Message : {ErrorCode}", ex.ErrorCode);
 
-                var msgStatus = ex.ErrorCode switch
+                var statusCode = ex.ErrorCode switch
                 {
                     MessageErrorCode.MessageNotFound => HttpStatusCode.NotFound,
                     MessageErrorCode.AttachmentNotFound => HttpStatusCode.NotFound,
@@ -377,80 +276,136 @@ namespace SmartMed.WebApi.Middleware
                     _ => HttpStatusCode.InternalServerError
                 };
 
-                await LogAndRespond(context, ex, msgStatus, "Erreur sur le module Message", new
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module Message", new
                 {
                     errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            // ─── Auth / Validation ────────────────────────────────────────
-            catch (NotFoundException ex)
+            catch (GeneralAllergyException ex)
             {
-                _logger.LogWarning(ex, "Ressource non trouvée.");
-                await LogAndRespond(context, ex, HttpStatusCode.NotFound, "Ressource non trouvée", new
+                _logger.LogWarning(ex, "Erreur AllergiesGlobales : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
                 {
+                    GeneralAllergyErrorCode.AllergyNotFound => HttpStatusCode.NotFound,
+                    GeneralAllergyErrorCode.AllergyAlreadyExists => HttpStatusCode.Conflict,
+                    GeneralAllergyErrorCode.AllergyArchived => HttpStatusCode.Conflict,
+                    GeneralAllergyErrorCode.ValidationError => HttpStatusCode.BadRequest,
+                    GeneralAllergyErrorCode.ArchiveError => HttpStatusCode.Conflict,
+                    GeneralAllergyErrorCode.DeleteError => HttpStatusCode.Conflict,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module AllergiesGlobales", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (BusinessException ex)
+
+            catch (SmartMed.Application.Metier.PatientAllergie.Exceptions.PatientAllergieException ex)
             {
-                _logger.LogWarning(ex, "Violation métier.");
-                await LogAndRespond(context, ex, HttpStatusCode.Forbidden, "Violation métier", new
+                _logger.LogWarning(ex, "Erreur PatientAllergie : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
                 {
+                    PatientAllergieErrorCode.AllergieNotFound => HttpStatusCode.NotFound,
+                    PatientAllergieErrorCode.AllergieAlreadyExists => HttpStatusCode.Conflict,
+                    PatientAllergieErrorCode.PatientHasNoAllergies => HttpStatusCode.NotFound,
+                    PatientAllergieErrorCode.ValidationError => HttpStatusCode.BadRequest,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module PatientAllergie", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (InvalidCredentialException ex)
+            catch (SmartMed.Application.Metier.MedicalInformation.Exceptions.MedicalInformationException ex)
             {
-                _logger.LogWarning(ex, "Identifiants invalides.");
-                await LogAndRespond(context, ex, HttpStatusCode.Unauthorized, "Identifiants invalides", new
+                _logger.LogWarning(ex, "Erreur MedicalInformations : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
                 {
+                    MedicalInformationErrorCode.InformationNotFound => HttpStatusCode.NotFound,
+                    MedicalInformationErrorCode.CabinetNotFound => HttpStatusCode.NotFound,
+                    MedicalInformationErrorCode.InvalidLabel => HttpStatusCode.BadRequest,
+                    MedicalInformationErrorCode.AlreadyArchived => HttpStatusCode.Conflict,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module MedicalInformations", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (ValidationException ex)
+
+            catch (SmartMed.Application.Metier.PatientBilan.Exceptions.PatientBilanException ex)
             {
-                _logger.LogWarning(ex, "Erreur de validation.");
-                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Erreur de validation", new
+                _logger.LogWarning(ex, "Erreur PatientBilan : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
                 {
+                    PatientBilanErrorCode.BilanNotFound => HttpStatusCode.NotFound,
+                   // PatientBilanErrorCode.PatientNotFound => HttpStatusCode.NotFound,
+                    PatientBilanErrorCode.MedecinNotFound => HttpStatusCode.NotFound,
+                    PatientBilanErrorCode.ConsultationNotFound => HttpStatusCode.NotFound,
+                    PatientBilanErrorCode.PatientHasNoBilans => HttpStatusCode.NotFound,
+                    PatientBilanErrorCode.BilanAlreadyExists => HttpStatusCode.Conflict,
+                    PatientBilanErrorCode.ValidationError => HttpStatusCode.BadRequest,
+                    PatientBilanErrorCode.ArchiveError => HttpStatusCode.Conflict,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module PatientBilan", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (RegistrationException ex)
+            catch (GeneralMedicamentException ex)
             {
-                _logger.LogWarning(ex, "Erreur d'enregistrement : {Message} (Code: {Code})", ex.Message, ex.ErrorCode);
-                await LogAndRespond(context, ex, HttpStatusCode.BadRequest, "Erreur d'enregistrement", new
+                _logger.LogWarning(ex, "Erreur Medicaments : {ErrorCode}", ex.ErrorCode);
+
+                var statusCode = ex.ErrorCode switch
                 {
-                    errorCode = ex.ErrorCode,
+                    GeneralMedicamentErrorCode.MedicamentNotFound => HttpStatusCode.NotFound,
+                    GeneralMedicamentErrorCode.MedicamentArchived => HttpStatusCode.Conflict,
+                    GeneralMedicamentErrorCode.InvalidQuantity => HttpStatusCode.BadRequest,
+                    GeneralMedicamentErrorCode.CabinetNotLinked => HttpStatusCode.BadRequest,
+                    _ => HttpStatusCode.InternalServerError
+                };
+
+                await LogAndRespond(context, ex, statusCode, "Erreur sur le module Medicaments", new
+                {
+                    errorCode = ex.ErrorCode.ToString(),
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
-            catch (UnauthorizedAccessException ex)
-            {
-                _logger.LogWarning(ex, "Accès non autorisé.");
-                await LogAndRespond(context, ex, HttpStatusCode.Forbidden, "Accès non autorisé", new
-                {
-                    message = ex.Message,
-                    traceId = context.TraceIdentifier
-                });
-            }
-            // ─── Exception générale ───────────────────────────────────────
+
+
+
+
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Exception interceptée dans le middleware.");
-                await LogAndRespond(context, ex, HttpStatusCode.InternalServerError, "Erreur interne", new
+                _logger.LogError(ex, "Exception intercept�e dans le middleware.");
+                await LogAndRespond(context, ex, HttpStatusCode.InternalServerError, "Erreur interne lors de l�analyse", new
                 {
                     message = ex.Message,
                     traceId = context.TraceIdentifier
                 });
             }
         }
+
 
         private async Task LogAndRespond(HttpContext context, Exception ex, HttpStatusCode statusCode, string message, object? extra = null)
         {

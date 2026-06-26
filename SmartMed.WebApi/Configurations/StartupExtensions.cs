@@ -15,37 +15,43 @@ using SmartMed.Application.AI.Validation;
 using SmartMed.Application.Common.Interfaces;
 using SmartMed.Application.Configuration.Database;
 using SmartMed.Application.Configuration.Models.Intelligence;
+using SmartMed.Application.Metier.Allergies.Interfaces;
+using SmartMed.Application.Metier.Allergies.Mappers;
 using SmartMed.Application.Metier.CabinetPlanning.Interfaces;
 using SmartMed.Application.Metier.Cabinets.Interfaces;
-using SmartMed.Application.Metier.Chat.Interfaces;
-using SmartMed.Application.Metier.ConfigCabinetTraitmentType.Interfaces;
-using SmartMed.Application.Metier.ConfigCabinetTypesMedicaments.Interfaces;
 using SmartMed.Application.Metier.ConsultationPatient.Interfaces;
 using SmartMed.Application.Metier.Consultations.Interfaces;
 using SmartMed.Application.Metier.ExamenPhysique.Interfaces;
+using SmartMed.Application.Metier.MedicalInformation.Interfaces;
+using SmartMed.Application.Metier.Medicaments.Interfaces;
+using SmartMed.Application.Metier.Message.Interfaces;
+using SmartMed.Application.Metier.Note.Interfaces;
+using SmartMed.Application.Metier.Ordonnances.Interfaces;
+using SmartMed.Application.Metier.PatientAllergie.Interfaces;
+using SmartMed.Application.Metier.PatientBilan.Interfaces;
+using SmartMed.Application.Metier.Patients.Interfaces;
+using SmartMed.Application.Metier.RendezVous.Interfaces;
+using SmartMed.Application.Metier.Chat.Interfaces;
+using SmartMed.Application.Metier.ConfigCabinetTraitmentType.Interfaces;
+using SmartMed.Application.Metier.ConfigCabinetTypesMedicaments.Interfaces;
 using SmartMed.Application.Metier.GeneralPatientReferral.Interfaces;
 using SmartMed.Application.Metier.GeneralUnit.Interfaces;
 using SmartMed.Application.Metier.HistoriqueMedical.Interface;
 using SmartMed.Application.Metier.LettreMedecin.Interfaces;
-using SmartMed.Application.Metier.Message.Interfaces;
-using SmartMed.Application.Metier.Note.Interfaces;
 using SmartMed.Application.Metier.OrdonnanceMedicament.Interfaces;
-using SmartMed.Application.Metier.Ordonnances.Interfaces;
 using SmartMed.Application.Metier.PatientCertificat.Interfaces;
 using SmartMed.Application.Metier.PatientDentaire.Interfaces;
-using SmartMed.Application.Metier.PatientDocument.Interfaces;
 using SmartMed.Application.Metier.PatientHistoriqueMedecin.Interfaces;
-using SmartMed.Application.Metier.PatientHistoriqueMedecin.Services;
-using SmartMed.Application.Metier.Patients.Interfaces;
-using SmartMed.Application.Metier.RendezVous.Interfaces;
+using SmartMed.Application.Metier.PatientDocument.Interfaces;
 using SmartMed.Infrastructure;
 using SmartMed.Infrastructure.AI;
 using SmartMed.Infrastructure.Identity.Services;
+using SmartMed.Application.Metier.PatientHistoriqueMedecin.Services;
+using SmartMed.Infrastructure.Services.Metier;
+using SmartMedIA.Infra.Services.Chat;
 using SmartMed.Infrastructure.Persistance.Audit;
 using SmartMed.Infrastructure.Persistance.Fix;
 using SmartMed.Infrastructure.Persistance.Services;
-using SmartMed.Infrastructure.Services.Metier;
-using SmartMedIA.Infra.Services.Chat;
 using System.Reflection;
 using System.Text;
 
@@ -107,20 +113,6 @@ namespace SmartMed.WebApi.Configurations
                     Description = "Endpoints liés à l'identité, login, register, etc."
                 });
 
-                options.SwaggerDoc("Chat", new OpenApiInfo
-                {
-                    Title = "Module Chat Temps Réel",
-                    Version = "v1",
-                    Description = "Gestion Chat Temps Réel"
-                });
-
-                options.SwaggerDoc("OrdonnanceMedicament", new OpenApiInfo
-                {
-                    Title = "Module Ordonnance Medicaments",
-                    Version = "v1",
-                    Description = "Gestion des Medicament dans un Ordonnance"
-                });
-
                 options.SwaggerDoc("Cabinet", new OpenApiInfo
                 {
                     Title = "Module Cabinet",
@@ -128,18 +120,31 @@ namespace SmartMed.WebApi.Configurations
                     Description = "Gestion des cabinets médicaux"
                 });
 
+                options.SwaggerDoc("PatientAllergie", new OpenApiInfo
+                {
+                    Title = "Module Patient Allergie",
+                    Version = "v1",
+                    Description = "Gestion des allergies des patients"
+                });
+                options.SwaggerDoc("AllergiesGlobales", new OpenApiInfo 
+                { 
+                    Title = "Module Allergies Globales", 
+                    Version = "v1", 
+                    Description = "Gestion des allergies globales" 
+                });
+                options.SwaggerDoc("PatientBilan", new OpenApiInfo
+                {
+                    Title = "Module Patient Bilan",
+                    Version = "v1",
+                    Description = "Gestion des bilans médicaux des patients"
+                });
+
+
                 options.SwaggerDoc("CabinetPlanning", new OpenApiInfo
                 {
                     Title = "Module CabinetPlanning",
                     Version = "v1",
                     Description = "Gestion des Cabinets Planning"
-                });
-
-                options.SwaggerDoc("patientcertificats", new OpenApiInfo
-                {
-                    Title = "Module patient certificats",
-                    Version = "v1",
-                    Description = "Gestion des certificats"
                 });
 
                 options.SwaggerDoc("message", new OpenApiInfo
@@ -168,6 +173,13 @@ namespace SmartMed.WebApi.Configurations
                     Version = "v1",
                     Description = "Gestion des Examens Physiques"
                 });
+                options.SwaggerDoc("Medicaments", new OpenApiInfo
+                {
+                    Title = "Module Cabinet Médicaments",
+                    Version = "v1",
+                    Description = "Gestion des médicaments disponibles dans les cabinets médicaux et dentaires"
+                });
+
                 options.SwaggerDoc("Notes", new OpenApiInfo
                 {
                     Title = "Module Notes",
@@ -181,6 +193,13 @@ namespace SmartMed.WebApi.Configurations
                     Version = "v1",
                     Description = "Gestion Consultations Patient"
                 });
+                options.SwaggerDoc("MedicalInformations", new OpenApiInfo
+                {
+                    Title = "Module Informations Médicales",
+                    Version = "v1",
+                    Description = "Gestion des informations médicales des cabinets"
+                });
+
 
                 options.SwaggerDoc("RendezVous", new OpenApiInfo
                 {
@@ -203,74 +222,20 @@ namespace SmartMed.WebApi.Configurations
                     Description = "Gestion des Consultations"
                 });
 
-                options.SwaggerDoc("Patientsdentaire", new OpenApiInfo
-                {
-                    Title = "Module Patients dentaire",
-                    Version = "v1",
-                    Description = "Gestion des Patients dentaire"
-                });
+                options.SwaggerDoc("TypesMedicaments", new OpenApiInfo { Title = "Module Types Médicaments", Version = "v1" });
+                options.SwaggerDoc("TraitmentTypes", new OpenApiInfo { Title = "Module Types de Traitement", Version = "v1" });
+                options.SwaggerDoc("Referral", new OpenApiInfo { Title = "Module Réorientation Patient", Version = "v1" });
+                options.SwaggerDoc("Profile", new OpenApiInfo { Title = "Module Profil", Version = "v1" });
+                options.SwaggerDoc("Patientsdentaire", new OpenApiInfo { Title = "Module Patients Dentaires", Version = "v1" });
+                options.SwaggerDoc("PatientDocument", new OpenApiInfo { Title = "Module Documents Patients", Version = "v1" });
+                options.SwaggerDoc("OrdonnanceMedicament", new OpenApiInfo { Title = "Module Médicaments dans l'Ordonnance", Version = "v1" });
+                options.SwaggerDoc("LettreMedecin", new OpenApiInfo { Title = "Module Lettre Médecin", Version = "v1" });
+                options.SwaggerDoc("HistoriqueMedical", new OpenApiInfo { Title = "Module Historique Médical", Version = "v1" });
+                options.SwaggerDoc("PatientHistoriqueMedical", new OpenApiInfo { Title = "Module Historique Médecin", Version = "v1" });
+                options.SwaggerDoc("GeneralUnit", new OpenApiInfo { Title = "Module Unités Générales", Version = "v1" });
+                options.SwaggerDoc("Chat", new OpenApiInfo { Title = "Module Chat IA", Version = "v1" });
+                options.SwaggerDoc("patientcertificats", new OpenApiInfo { Title = "Module Certificats Patients", Version = "v1" });
 
-                options.SwaggerDoc("LettreMedecin", new OpenApiInfo
-                {
-                    Title = "Module Lettres Médicales",
-                    Version = "v1",
-                    Description = "Gestion des lettres médicales"
-                });
-
-                options.SwaggerDoc("GeneralUnit", new OpenApiInfo
-                {
-                    Title = "Module Config Cabinet Unités",
-                    Version = "v1",
-                    Description = "Gestion des unités de mesure par cabinet"
-                });
-
-                options.SwaggerDoc("TypesMedicaments", new OpenApiInfo
-                {
-                    Title = "Module Configuration Types Médicaments",
-                    Version = "v1",
-                    Description = "Gestion des types de médicaments par cabinet (classification, multi-cabinets)"
-                });
-
-                options.SwaggerDoc("TraitmentTypes", new OpenApiInfo
-                {
-                    Title = "Module Configuration Types de Traitements",
-                    Version = "v1",
-                    Description = "Gestion des services et actes médicaux par cabinet (consultations, actes dentaires, tarification, multi-cabinets)"
-                });
-
-                options.SwaggerDoc("HistoriqueMedical", new OpenApiInfo
-                {
-                    Title = "SmartMed - Historique Médical API",
-                    Version = "v1"
-                });
-
-                options.SwaggerDoc("PatientDocument", new OpenApiInfo
-                {
-                    Title = "Patient Documents",
-                    Version = "v1",
-                    Description = "Gestion des documents médicaux des patients"
-                });
-
-                options.SwaggerDoc("PatientHistoriqueMedical", new OpenApiInfo
-                {
-                    Title = "API Patient Historique Médicale",
-                    Version = "v1",
-                    Description = "Gestion de l'historique médical des patients"
-                });
-
-                options.SwaggerDoc("Referral", new OpenApiInfo
-                {
-                    Title = "Module Références Médicales",
-                    Version = "v1",
-                    Description = "Gestion des referrals patients / médecins"
-                });
-
-                options.SwaggerDoc("Profile", new OpenApiInfo
-                {
-                    Title = "Module Profil Utilisateur",
-                    Version = "v1",
-                    Description = "Gestion du profil médecin (infos, spécialité, photo)"
-                });
 
                 options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
@@ -388,23 +353,27 @@ namespace SmartMed.WebApi.Configurations
             services.AddScoped<IPatientConsultationService, PatientConsultationService>();
             services.AddScoped<IOrdonnanceService, OrdonnanceService>();
             services.AddScoped<IMessageService, MessageService>();
+            services.AddScoped<IPatientAllergieRepository, PatientAllergieService>();
+            services.AddScoped<IPatientBilanService, PatientBilanService>();
+            services.AddScoped<IGeneralAllergyService, GeneralAllergyService>();
+            services.AddAutoMapper(typeof(GeneralAllergyProfile).Assembly);
+            services.AddScoped<IGeneralMedicamentService, GeneralMedicamentService>(); 
+            services.AddAutoMapper(typeof(GeneralAllergyProfile).Assembly);
+            services.AddScoped<IMedicalInformationService, MedicalInformationService>();
+            
+            // New services
+            services.AddScoped<IChatService, ChatService>();
+            services.AddScoped<ITraitmentTypeService, TraitmentTypeService>();
+            services.AddScoped<ITypeMedicamentService, TypeMedicamentService>();
+            services.AddScoped<IReferralService, ReferralService>();
+            services.AddScoped<IUnitService, UnitService>();
+            services.AddScoped<IHistoriqueMedicalService, HistoriqueMedicalService>();
+            services.AddScoped<ILettreMedecinService, LettreMedecinService>();
             services.AddScoped<IOrdonnanceMedicamentService, OrdonnanceMedicamentService>();
             services.AddScoped<IPatientCertificatService, PatientCertificatService>();
             services.AddScoped<IPatientDentaireService, PatientDentaireService>();
-            // Services intégrés depuis medsmartamiraAPI
-            services.AddScoped<ILettreMedecinService, LettreMedecinService>();
-            services.AddScoped<IUnitService, UnitService>();
-            services.AddScoped<ITypeMedicamentService, TypeMedicamentService>();
-            services.AddScoped<ITraitmentTypeService, TraitmentTypeService>();
-            services.AddScoped<IReferralService, ReferralService>();
-            services.AddScoped<IHistoriqueMedicalService, HistoriqueMedicalService>();
             services.AddScoped<IHistoriqueService, HistoriqueService>();
             services.AddScoped<IPatientDocument, PatientDocumentService>();
-            // Service Chat
-            services.AddScoped<IChatService, ChatService>();          // service métier Chat
-            services.AddScoped<NotificationService>();                // service de notifications
-            services.AddSignalR();                                    // injection pour ChatHub (SignalR)
-
         }
         public static async Task RunSmartMedStartupTasksAsync(this IServiceProvider services, ILogger logger)
         {
@@ -467,21 +436,25 @@ namespace SmartMed.WebApi.Configurations
                 c.SwaggerEndpoint("/swagger/Consultation/swagger.json", "Module Consultation");
                 c.SwaggerEndpoint("/swagger/message/swagger.json", "Module Messages");
                 c.SwaggerEndpoint("/swagger/Ordonnances/swagger.json", "Module Ordonnances");
-                c.SwaggerEndpoint("/swagger/OrdonnanceMedicament/swagger.json", "Module Medicaments Ordonnance");
-                c.SwaggerEndpoint("/swagger/Chat/swagger.json", "Module Chat Temps Réel");
-                c.SwaggerEndpoint("/swagger/patientcertificats/swagger.json", "Module patients Certificats");
-                c.SwaggerEndpoint("/swagger/Patientsdentaire/swagger.json", "Module Patients dentaire");
-                // Endpoints intégrés depuis medsmartamiraAPI
-                c.SwaggerEndpoint("/swagger/LettreMedecin/swagger.json", "Module Lettres Médicales");
-                c.SwaggerEndpoint("/swagger/GeneralUnit/swagger.json", "Module Config Cabinet Unités");
-                c.SwaggerEndpoint("/swagger/TypesMedicaments/swagger.json", "Module Configuration Types Médicaments");
-                c.SwaggerEndpoint("/swagger/TraitmentTypes/swagger.json", "Module Configuration Types de Traitements");
-                c.SwaggerEndpoint("/swagger/HistoriqueMedical/swagger.json", "Historique Médical");
-                c.SwaggerEndpoint("/swagger/PatientDocument/swagger.json", "Patient Documents");
-                c.SwaggerEndpoint("/swagger/PatientHistoriqueMedical/swagger.json", "Patient Historique Médicale");
-                c.SwaggerEndpoint("/swagger/Referral/swagger.json", "Module Referral");
-                c.SwaggerEndpoint("/swagger/Profile/swagger.json", "Module Profil Utilisateur");
-
+                c.SwaggerEndpoint("/swagger/PatientAllergie/swagger.json", "Module Patient Allergie");
+                c.SwaggerEndpoint("/swagger/PatientBilan/swagger.json", "Module Patient Bilan");
+                c.SwaggerEndpoint("/swagger/AllergiesGlobales/swagger.json", "Module Allergies Globales");
+                c.SwaggerEndpoint("/swagger/Medicaments/swagger.json", "Module Cabinet Médicaments");
+                c.SwaggerEndpoint("/swagger/MedicalInformations/swagger.json", "Module Informations Médicales");
+                
+                c.SwaggerEndpoint("/swagger/TypesMedicaments/swagger.json", "Module Types Médicaments");
+                c.SwaggerEndpoint("/swagger/TraitmentTypes/swagger.json", "Module Types de Traitement");
+                c.SwaggerEndpoint("/swagger/Referral/swagger.json", "Module Réorientation Patient");
+                c.SwaggerEndpoint("/swagger/Profile/swagger.json", "Module Profil");
+                c.SwaggerEndpoint("/swagger/Patientsdentaire/swagger.json", "Module Patients Dentaires");
+                c.SwaggerEndpoint("/swagger/PatientDocument/swagger.json", "Module Documents Patients");
+                c.SwaggerEndpoint("/swagger/OrdonnanceMedicament/swagger.json", "Module Médicaments Ordonnance");
+                c.SwaggerEndpoint("/swagger/LettreMedecin/swagger.json", "Module Lettre Médecin");
+                c.SwaggerEndpoint("/swagger/HistoriqueMedical/swagger.json", "Module Historique Médical");
+                c.SwaggerEndpoint("/swagger/PatientHistoriqueMedical/swagger.json", "Module Historique Médecin");
+                c.SwaggerEndpoint("/swagger/GeneralUnit/swagger.json", "Module Unités Générales");
+                c.SwaggerEndpoint("/swagger/Chat/swagger.json", "Module Chat IA");
+                c.SwaggerEndpoint("/swagger/patientcertificats/swagger.json", "Module Certificats Patients");
                 c.RoutePrefix = string.Empty;
             });
         }

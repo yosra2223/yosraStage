@@ -7,10 +7,11 @@ using SmartMed.Infrastructure.Context;
 
 namespace SmartMed.Infrastructure.Persistance.Services
 {
+   
     public class GeneralPatientService : IGeneralPatientService
     {
         private readonly SmartMedDbContext _db;
-
+      
         public GeneralPatientService(SmartMedDbContext db)
         {
             _db = db;
